@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "fartir-cut-hero",
+  "mode": "video-sequence",
+  "stage": {
+    "section": "#story",
+    "stickySelector": ".hero",
+    "exitTarget": "#vantagens",
+    "outsideScroll": "native",
+    "mobileQuery": "(max-aspect-ratio: 11/10)",
+    "snap": {
+      "enabled": true,
+      "maxQueuedSteps": 1
+    },
+    "progressIndicator": {
+      "show": false,
+      "ariaLabel": "Cenas da apresentação do Fartir Cut"
+    }
+  },
+  "media": {
+    "fps": 30,
+    "canvasSelector": "#frames",
+    "posterSelector": "#poster",
+    "wrapSelector": ".square",
+    "manifestUrl": "midia/stage/media-manifest.json",
+    "workerUrl": "engine/matriz-stage-worker.js",
+    "memoryBudgetMB": {
+      "compact": 48,
+      "mobile": 64,
+      "desktop": 128
+    }
+  },
+  "stops": [
+    { "id": "grava",      "time": 0,     "frame": 0,   "label": "Você grava" },
+    { "id": "corta",      "time": 2.4,   "frame": 72,  "label": "O app corta" },
+    { "id": "escolhe",    "time": 5.2,   "frame": 156, "label": "Você escolhe" },
+    { "id": "ajusta",     "time": 7.5,   "frame": 225, "label": "Você ajusta" },
+    { "id": "ritmo",      "time": 9.83,  "frame": 295, "label": "Mude o ritmo" },
+    { "id": "filtros",    "time": 12.73, "frame": 382, "label": "Dê o seu tom" },
+    { "id": "transicoes", "time": 14.2,  "frame": 426, "label": "Ligue as cenas" },
+    { "id": "exportar",   "time": 15.55, "frame": 467, "label": "Pronto pra postar" }
+  ]
+}

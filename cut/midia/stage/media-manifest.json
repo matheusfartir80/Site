@@ -1,0 +1,526 @@
+{
+  "version": "4cdce976",
+  "fps": 30,
+  "totalFrames": 468,
+  "lastFrame": 467,
+  "stops": [
+    0,
+    72,
+    156,
+    225,
+    295,
+    382,
+    426,
+    467
+  ],
+  "stopAssets": [
+    {
+      "frame": 0,
+      "webp": "stops/p0.webp",
+      "avif": "stops/p0.avif",
+      "webpBytes": 125770,
+      "avifBytes": 59001
+    },
+    {
+      "frame": 72,
+      "webp": "stops/p72.webp",
+      "avif": "stops/p72.avif",
+      "webpBytes": 113720,
+      "avifBytes": 59149
+    },
+    {
+      "frame": 156,
+      "webp": "stops/p156.webp",
+      "avif": "stops/p156.avif",
+      "webpBytes": 122016,
+      "avifBytes": 61167
+    },
+    {
+      "frame": 225,
+      "webp": "stops/p225.webp",
+      "avif": "stops/p225.avif",
+      "webpBytes": 127066,
+      "avifBytes": 72135
+    },
+    {
+      "frame": 295,
+      "webp": "stops/p295.webp",
+      "avif": "stops/p295.avif",
+      "webpBytes": 93874,
+      "avifBytes": 52266
+    },
+    {
+      "frame": 382,
+      "webp": "stops/p382.webp",
+      "avif": "stops/p382.avif",
+      "webpBytes": 128068,
+      "avifBytes": 74693
+    },
+    {
+      "frame": 426,
+      "webp": "stops/p426.webp",
+      "avif": "stops/p426.avif",
+      "webpBytes": 106486,
+      "avifBytes": 60229
+    },
+    {
+      "frame": 467,
+      "webp": "stops/p467.webp",
+      "avif": "stops/p467.avif",
+      "webpBytes": 103858,
+      "avifBytes": 52122
+    }
+  ],
+  "videoTiers": {
+    "960": {
+      "size": 960,
+      "codec": "avc1.64001f",
+      "gop": 12,
+      "totalBytes": 5774178,
+      "totalMB": 5.77,
+      "segments": [
+        {
+          "index": 0,
+          "startFrame": 0,
+          "endFrame": 72,
+          "frameCount": 73,
+          "file": "v960/c0.mp4",
+          "bytes": 862696
+        },
+        {
+          "index": 1,
+          "startFrame": 72,
+          "endFrame": 156,
+          "frameCount": 85,
+          "file": "v960/c1.mp4",
+          "bytes": 1166744
+        },
+        {
+          "index": 2,
+          "startFrame": 156,
+          "endFrame": 225,
+          "frameCount": 70,
+          "file": "v960/c2.mp4",
+          "bytes": 893356
+        },
+        {
+          "index": 3,
+          "startFrame": 225,
+          "endFrame": 295,
+          "frameCount": 71,
+          "file": "v960/c3.mp4",
+          "bytes": 760993
+        },
+        {
+          "index": 4,
+          "startFrame": 295,
+          "endFrame": 382,
+          "frameCount": 88,
+          "file": "v960/c4.mp4",
+          "bytes": 1001306
+        },
+        {
+          "index": 5,
+          "startFrame": 382,
+          "endFrame": 426,
+          "frameCount": 45,
+          "file": "v960/c5.mp4",
+          "bytes": 559107
+        },
+        {
+          "index": 6,
+          "startFrame": 426,
+          "endFrame": 467,
+          "frameCount": 42,
+          "file": "v960/c6.mp4",
+          "bytes": 529976
+        }
+      ]
+    },
+    "1440": {
+      "size": 1440,
+      "codec": "avc1.640028",
+      "gop": 12,
+      "totalBytes": 14085103,
+      "totalMB": 14.09,
+      "segments": [
+        {
+          "index": 0,
+          "startFrame": 0,
+          "endFrame": 72,
+          "frameCount": 73,
+          "file": "v1440/c0.mp4",
+          "bytes": 2136962
+        },
+        {
+          "index": 1,
+          "startFrame": 72,
+          "endFrame": 156,
+          "frameCount": 85,
+          "file": "v1440/c1.mp4",
+          "bytes": 2799689
+        },
+        {
+          "index": 2,
+          "startFrame": 156,
+          "endFrame": 225,
+          "frameCount": 70,
+          "file": "v1440/c2.mp4",
+          "bytes": 2144470
+        },
+        {
+          "index": 3,
+          "startFrame": 225,
+          "endFrame": 295,
+          "frameCount": 71,
+          "file": "v1440/c3.mp4",
+          "bytes": 1827446
+        },
+        {
+          "index": 4,
+          "startFrame": 295,
+          "endFrame": 382,
+          "frameCount": 88,
+          "file": "v1440/c4.mp4",
+          "bytes": 2498576
+        },
+        {
+          "index": 5,
+          "startFrame": 382,
+          "endFrame": 426,
+          "frameCount": 45,
+          "file": "v1440/c5.mp4",
+          "bytes": 1427322
+        },
+        {
+          "index": 6,
+          "startFrame": 426,
+          "endFrame": 467,
+          "frameCount": 42,
+          "file": "v1440/c6.mp4",
+          "bytes": 1250638
+        }
+      ]
+    }
+  },
+  "fallbackWebp1x1": {
+    "size": 960,
+    "packSize": 12,
+    "totalBytes": 14605068,
+    "totalMB": 14.61,
+    "packs": [
+      {
+        "index": 0,
+        "startFrame": 0,
+        "endFrame": 11,
+        "count": 12,
+        "file": "w960/p0.bin",
+        "bytes": 344676
+      },
+      {
+        "index": 1,
+        "startFrame": 12,
+        "endFrame": 23,
+        "count": 12,
+        "file": "w960/p1.bin",
+        "bytes": 337196
+      },
+      {
+        "index": 2,
+        "startFrame": 24,
+        "endFrame": 35,
+        "count": 12,
+        "file": "w960/p2.bin",
+        "bytes": 337514
+      },
+      {
+        "index": 3,
+        "startFrame": 36,
+        "endFrame": 47,
+        "count": 12,
+        "file": "w960/p3.bin",
+        "bytes": 339652
+      },
+      {
+        "index": 4,
+        "startFrame": 48,
+        "endFrame": 59,
+        "count": 12,
+        "file": "w960/p4.bin",
+        "bytes": 347592
+      },
+      {
+        "index": 5,
+        "startFrame": 60,
+        "endFrame": 71,
+        "count": 12,
+        "file": "w960/p5.bin",
+        "bytes": 407898
+      },
+      {
+        "index": 6,
+        "startFrame": 72,
+        "endFrame": 83,
+        "count": 12,
+        "file": "w960/p6.bin",
+        "bytes": 397358
+      },
+      {
+        "index": 7,
+        "startFrame": 84,
+        "endFrame": 95,
+        "count": 12,
+        "file": "w960/p7.bin",
+        "bytes": 398336
+      },
+      {
+        "index": 8,
+        "startFrame": 96,
+        "endFrame": 107,
+        "count": 12,
+        "file": "w960/p8.bin",
+        "bytes": 353630
+      },
+      {
+        "index": 9,
+        "startFrame": 108,
+        "endFrame": 119,
+        "count": 12,
+        "file": "w960/p9.bin",
+        "bytes": 326398
+      },
+      {
+        "index": 10,
+        "startFrame": 120,
+        "endFrame": 131,
+        "count": 12,
+        "file": "w960/p10.bin",
+        "bytes": 340850
+      },
+      {
+        "index": 11,
+        "startFrame": 132,
+        "endFrame": 143,
+        "count": 12,
+        "file": "w960/p11.bin",
+        "bytes": 382886
+      },
+      {
+        "index": 12,
+        "startFrame": 144,
+        "endFrame": 155,
+        "count": 12,
+        "file": "w960/p12.bin",
+        "bytes": 420822
+      },
+      {
+        "index": 13,
+        "startFrame": 156,
+        "endFrame": 167,
+        "count": 12,
+        "file": "w960/p13.bin",
+        "bytes": 421626
+      },
+      {
+        "index": 14,
+        "startFrame": 168,
+        "endFrame": 179,
+        "count": 12,
+        "file": "w960/p14.bin",
+        "bytes": 395324
+      },
+      {
+        "index": 15,
+        "startFrame": 180,
+        "endFrame": 191,
+        "count": 12,
+        "file": "w960/p15.bin",
+        "bytes": 352448
+      },
+      {
+        "index": 16,
+        "startFrame": 192,
+        "endFrame": 203,
+        "count": 12,
+        "file": "w960/p16.bin",
+        "bytes": 305110
+      },
+      {
+        "index": 17,
+        "startFrame": 204,
+        "endFrame": 215,
+        "count": 12,
+        "file": "w960/p17.bin",
+        "bytes": 316714
+      },
+      {
+        "index": 18,
+        "startFrame": 216,
+        "endFrame": 227,
+        "count": 12,
+        "file": "w960/p18.bin",
+        "bytes": 457514
+      },
+      {
+        "index": 19,
+        "startFrame": 228,
+        "endFrame": 239,
+        "count": 12,
+        "file": "w960/p19.bin",
+        "bytes": 501474
+      },
+      {
+        "index": 20,
+        "startFrame": 240,
+        "endFrame": 251,
+        "count": 12,
+        "file": "w960/p20.bin",
+        "bytes": 320938
+      },
+      {
+        "index": 21,
+        "startFrame": 252,
+        "endFrame": 263,
+        "count": 12,
+        "file": "w960/p21.bin",
+        "bytes": 285128
+      },
+      {
+        "index": 22,
+        "startFrame": 264,
+        "endFrame": 275,
+        "count": 12,
+        "file": "w960/p22.bin",
+        "bytes": 254722
+      },
+      {
+        "index": 23,
+        "startFrame": 276,
+        "endFrame": 287,
+        "count": 12,
+        "file": "w960/p23.bin",
+        "bytes": 316058
+      },
+      {
+        "index": 24,
+        "startFrame": 288,
+        "endFrame": 299,
+        "count": 12,
+        "file": "w960/p24.bin",
+        "bytes": 356642
+      },
+      {
+        "index": 25,
+        "startFrame": 300,
+        "endFrame": 311,
+        "count": 12,
+        "file": "w960/p25.bin",
+        "bytes": 371926
+      },
+      {
+        "index": 26,
+        "startFrame": 312,
+        "endFrame": 323,
+        "count": 12,
+        "file": "w960/p26.bin",
+        "bytes": 355746
+      },
+      {
+        "index": 27,
+        "startFrame": 324,
+        "endFrame": 335,
+        "count": 12,
+        "file": "w960/p27.bin",
+        "bytes": 409516
+      },
+      {
+        "index": 28,
+        "startFrame": 336,
+        "endFrame": 347,
+        "count": 12,
+        "file": "w960/p28.bin",
+        "bytes": 416548
+      },
+      {
+        "index": 29,
+        "startFrame": 348,
+        "endFrame": 359,
+        "count": 12,
+        "file": "w960/p29.bin",
+        "bytes": 359576
+      },
+      {
+        "index": 30,
+        "startFrame": 360,
+        "endFrame": 371,
+        "count": 12,
+        "file": "w960/p30.bin",
+        "bytes": 417716
+      },
+      {
+        "index": 31,
+        "startFrame": 372,
+        "endFrame": 383,
+        "count": 12,
+        "file": "w960/p31.bin",
+        "bytes": 456986
+      },
+      {
+        "index": 32,
+        "startFrame": 384,
+        "endFrame": 395,
+        "count": 12,
+        "file": "w960/p32.bin",
+        "bytes": 493556
+      },
+      {
+        "index": 33,
+        "startFrame": 396,
+        "endFrame": 407,
+        "count": 12,
+        "file": "w960/p33.bin",
+        "bytes": 472012
+      },
+      {
+        "index": 34,
+        "startFrame": 408,
+        "endFrame": 419,
+        "count": 12,
+        "file": "w960/p34.bin",
+        "bytes": 425586
+      },
+      {
+        "index": 35,
+        "startFrame": 420,
+        "endFrame": 431,
+        "count": 12,
+        "file": "w960/p35.bin",
+        "bytes": 378206
+      },
+      {
+        "index": 36,
+        "startFrame": 432,
+        "endFrame": 443,
+        "count": 12,
+        "file": "w960/p36.bin",
+        "bytes": 307894
+      },
+      {
+        "index": 37,
+        "startFrame": 444,
+        "endFrame": 455,
+        "count": 12,
+        "file": "w960/p37.bin",
+        "bytes": 344120
+      },
+      {
+        "index": 38,
+        "startFrame": 456,
+        "endFrame": 467,
+        "count": 12,
+        "file": "w960/p38.bin",
+        "bytes": 377174
+      }
+    ]
+  }
+}
