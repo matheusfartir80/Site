@@ -44,7 +44,7 @@
     return stops[i] + (stops[i + 1] - stops[i]) * (lane - i)
   }
   const fps = 30
-  const lastFrame = 539
+  const lastFrame = Math.round(pause * fps)
   let labels, slides = [], active = -1
   let range = 1, height = 1, bottom = 1
   let raf = 0, lastTick = 0, position = 0
@@ -100,16 +100,41 @@
     return targetFrame / fps > 16.22 ? 8 : Math.max(0, active)
   }
 
-  // Só as folhas vizinhas permanecem decodificadas. Cada uma contém seis
-  // quadros do filme, em duas filas. Voltar usa o mesmo caminho que avançar.
+  // Duas linhas por folha. A rede lenta usa a sequência compacta.
+  const network = navigator.connection
+  const slow = /^(slow-2g|2g|3g)$/.test(network?.effectiveType) ||
+    (network?.downlink > 0 && network.downlink < 2.5)
+  let hd = !slow && !fallback
+  const keyframes = stops.map(time => Math.round(time * fps))
+  const detail = new Image()
+  detail.alt = ''
+  detail.decoding = 'async'
+  detail.hidden = true
+  square.append(detail)
+  let requested = -1
+  function focusStop(frame) {
+    if (requested === frame) return
+    detail.hidden = true
+    requested = frame
+    if (!hd || !keyframes.includes(frame)) return
+    detail.src = 'midia/paradas/' + frame + '.webp'
+    detail.decode().then(() => {
+      if (requested !== frame || frame !== targetFrame || !hd || !useFrames || fallback || reduced.matches) return
+      contour(frame)
+      detail.hidden = false
+    }).catch(() => {}) // A sequência continua visível se faltar o detalhe.
+  }
   const canvas = $('#frames')
   const ctx = canvas.getContext('2d', {alpha:false})
   const sheets = new Map()
-  const groupSize = 6
+  let columns = hd ? 2 : 3
+  let groupSize = columns * 2
+  if (hd) canvas.width = canvas.height = 1080
   let painted = -1, direction = 1, sheetIndex = -1
   let useFrames = Boolean(ctx && Image.prototype.decode)
 
   function resetSheets() {
+    focusStop(-1)
     sheets.clear()
     painted = sheetIndex = -1
     square.classList.remove('playing')
@@ -121,7 +146,7 @@
     if (!sheet?.ready) return
     const k = targetFrame % groupSize
     const size = canvas.width
-    ctx.drawImage(sheet.image, k % 3 * size, Math.floor(k / 3) * size,
+    ctx.drawImage(sheet.image, k % columns * size, Math.floor(k / columns) * size,
       size, size, 0, 0, size, size)
     contour(targetFrame)
     painted = targetFrame
@@ -132,19 +157,19 @@
 // Somente a vizinhança imediata é decodificada em imagens.
   const sources = new Map()
   function sourceFor(index) {
-    const url = 'midia/rolagem/' + index + '.webp' + (index >= 39 && index <= 73 ? '?v=suave6' : '')
+    const url = hd ? 'midia/quadros/' + index + '.webp' : 'midia/rolagem/' + index + '.webp' + (index >= 39 && index <= 73 ? '?v=suave6' : '')
     if (location.protocol === 'file:' || !window.fetch || !URL.createObjectURL) return url
-    if (!sources.has(index)) {
+    if (!sources.has(url)) {
       const job = fetch(url).then(response => {
         if (!response.ok) throw Error('Quadros indisponíveis')
         return response.blob()
       }).then(blob => URL.createObjectURL(blob)).catch(() => {
-        sources.delete(index)
+        sources.delete(url)
         return url
       })
-      sources.set(index, job)
+      sources.set(url, job)
     }
-    return sources.get(index)
+    return sources.get(url)
   }
 
   let preloadId = 0
@@ -152,7 +177,7 @@
     if (!useFrames || reduced.matches || fallback || location.protocol === 'file:') return
     const id = ++preloadId
     const start = Math.floor(stops[scene] * fps / groupSize)
-    const end = Math.floor((stops[scene + 1] ?? 17.99) * fps / groupSize)
+    const end = Math.floor(Math.round((stops[scene + 1] ?? pause) * fps) / groupSize)
     let index = start
     async function preload() {
       while (id === preloadId && useFrames && !reduced.matches && index <= end) {
@@ -178,6 +203,20 @@
       if (index === sheetIndex) drawFrame()
     }).catch(() => {
       if (sheets.get(index) !== item) return
+      // Se a folha HD falhar, tente primeiro o conjunto compacto.
+      if (hd) {
+        hd = false
+        columns = 3
+        groupSize = 6
+        preloadId++
+        for (const job of sources.values()) job.then(src => { if (src.startsWith("blob:")) URL.revokeObjectURL(src) })
+        sources.clear()
+        resetSheets()
+        canvas.width = canvas.height = 736
+        prepareFrames(targetFrame)
+        if (active >= 0) bufferScene(active)
+        return
+      }
       // Se o navegador não ler WebP, use o MP4 local.
       useFrames = false
       resetSheets()
@@ -189,10 +228,12 @@
     const index = Math.floor(frame / groupSize)
     const way = Math.sign(frame - targetFrame) || direction
     targetFrame = frame
+    focusStop(frame)
     if (index !== sheetIndex || way !== direction) {
       sheetIndex = index
       direction = way
       const ahead = [index, index + way, index + 2*way, index - way, index + 3*way]
+      if (hd) ahead.length = 4
       for (const key of sheets.keys()) {
         if (!ahead.includes(key)) sheets.delete(key)
       }
