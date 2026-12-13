@@ -19,7 +19,6 @@
   const copy = $('#copy')
   const narrow = matchMedia('(max-aspect-ratio: 11/10)')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const film = $('#movie')
   const poster = $('#poster')
   const square = $('.square')
   const shade = $('.shade')
@@ -48,11 +47,6 @@
   let labels, slides = [], active = -1
   let range = 1, height = 1, bottom = 1
   let raf = 0, lastTick = 0, position = 0
-  let targetFrame = 0, sentFrame = -1, still = 0
-  let fallback = Boolean(navigator.connection?.saveData), watchTimer
-
-  // Um quadro leve aparece imediatamente. Se o navegador não permitir
-  // busca no MP4, as mesmas cenas continuam disponíveis como fotografias.
   // As coordenadas vêm da câmera 3D do filme. Cada quadro inclui a
   // face e a lateral do aparelho e, quando visíveis, os cinco cartões.
   const silhouette = $('#contour')
@@ -85,230 +79,176 @@
     silhouette.setAttribute('d', paths.join(''))
   }
 
-  function showStill(index) {
-    contour(stillFrames[index])
-    if (index !== still) {
-      still = index
-      poster.style.opacity = 0
-      poster.onload = () => { poster.style.opacity = 1 }
+// O canvas usa o tamanho físico da área visível, limitado pelo maior original.
+  const canvas = $('#frames')
+  const ctx = canvas.getContext('2d', { alpha: false })
+  const keys = stops.map(t => Math.round(t * fps))
+  const staticOnly = () => reduced.matches || navigator.connection?.saveData || !ctx
+  const local = location.protocol === 'file:' || !window.fetch
+  const files = new Map()
+  const decoded = new Map()
+  const fetching = new Set()
+  const decoding = new Set()
+  const failed = new Set()
+  const fileName = i => 'midia/frames/frame_' + String(i + 1).padStart(4, '0') + '.webp'
+  const valid = i => i >= 0 && i <= lastFrame
+  let target = -1, painted = -1, direction = 1, posterIndex = 0
+  let nearby = [], preload = [], drawId = 0
+
+  function sizeCanvas() {
+    const side = Math.min(1440, Math.max(1080, Math.ceil(square.offsetWidth * (devicePixelRatio || 1))))
+    if (side === canvas.width || !ctx) return
+    canvas.width = canvas.height = side
+    painted = -1
+    ctx.imageSmoothingEnabled = true
+    ctx.imageSmoothingQuality = 'high'
+    if (decoded.has(target)) drawFrame()
+    else square.classList.remove('playing')
+  }
+
+  function showPoster() {
+    const index = Math.max(0, active)
+    square.classList.remove('playing')
+    painted = -1
+    delete canvas.dataset.frame
+    if (posterIndex !== index) {
+      posterIndex = index
       poster.src = 'midia/cenas/' + index + '.jpg'
     }
-    square.classList.remove('loaded')
-  }
-
-  function nearestStill() {
-    return targetFrame / fps > 16.22 ? 8 : Math.max(0, active)
-  }
-
-  // Duas linhas por folha. A rede lenta usa a sequência compacta.
-  const network = navigator.connection
-  const slow = /^(slow-2g|2g|3g)$/.test(network?.effectiveType) ||
-    (network?.downlink > 0 && network.downlink < 2.5)
-  let hd = !slow && !fallback
-  const keyframes = stops.map(time => Math.round(time * fps))
-  const detail = new Image()
-  detail.alt = ''
-  detail.decoding = 'async'
-  detail.hidden = true
-  square.append(detail)
-  let requested = -1
-  function focusStop(frame) {
-    if (requested === frame) return
-    detail.hidden = true
-    requested = frame
-    if (!hd || !keyframes.includes(frame)) return
-    detail.src = 'midia/paradas/' + frame + '.webp'
-    detail.decode().then(() => {
-      if (requested !== frame || frame !== targetFrame || !hd || !useFrames || fallback || reduced.matches) return
-      contour(frame)
-      detail.hidden = false
-    }).catch(() => {}) // A sequência continua visível se faltar o detalhe.
-  }
-  const canvas = $('#frames')
-  const ctx = canvas.getContext('2d', {alpha:false})
-  const sheets = new Map()
-  let columns = hd ? 2 : 3
-  let groupSize = columns * 2
-  if (hd) canvas.width = canvas.height = 1080
-  let painted = -1, direction = 1, sheetIndex = -1
-  let useFrames = Boolean(ctx && Image.prototype.decode)
-
-  function resetSheets() {
-    focusStop(-1)
-    sheets.clear()
-    painted = sheetIndex = -1
-    square.classList.remove('playing')
+    contour(stillFrames[index])
   }
 
   function drawFrame() {
-    if (!useFrames || reduced.matches || fallback || targetFrame === painted) return
-    const sheet = sheets.get(Math.floor(targetFrame / groupSize))
-    if (!sheet?.ready) return
-    const k = targetFrame % groupSize
-    const size = canvas.width
-    ctx.drawImage(sheet.image, k % columns * size, Math.floor(k / columns) * size,
-      size, size, 0, 0, size, size)
-    contour(targetFrame)
-    painted = targetFrame
+    if (!ctx || target < 0) return
+    let best = target
+    if (!decoded.has(best)) {
+      // Não volte no tempo quando uma requisição antiga chegar fora de ordem.
+      best = painted
+      for (const i of decoded.keys()) {
+        if (Math.abs(i - target) > 10 || (i - target) * direction > 0) continue
+        if (best < 0 || Math.abs(i - target) < Math.abs(best - target)) best = i
+      }
+      if (failed.has(target) && keys.includes(target)) return showPoster()
+    }
+    if (best === painted || !decoded.has(best)) return
+    ctx.drawImage(decoded.get(best), 0, 0, canvas.width, canvas.height)
+    painted = best
+    canvas.dataset.frame = String(best + 1)
+    contour(best)
     square.classList.add('playing')
   }
 
-  // A rede adianta os arquivos compactados até a próxima parada.
-// Somente a vizinhança imediata é decodificada em imagens.
-  const sources = new Map()
-  function sourceFor(index) {
-    const url = hd ? 'midia/quadros/' + index + '.webp' : 'midia/rolagem/' + index + '.webp' + (index >= 39 && index <= 73 ? '?v=suave6' : '')
-    if (location.protocol === 'file:' || !window.fetch || !URL.createObjectURL) return url
-    if (!sources.has(url)) {
-      const job = fetch(url).then(response => {
-        if (!response.ok) throw Error('Quadros indisponíveis')
-        return response.blob()
-      }).then(blob => URL.createObjectURL(blob)).catch(() => {
-        sources.delete(url)
-        return url
-      })
-      sources.set(url, job)
-    }
-    return sources.get(url)
+  function queueDraw() {
+    if (!drawId) drawId = requestAnimationFrame(() => { drawId = 0; drawFrame() })
   }
 
-  let preloadId = 0
-  function bufferScene(scene) {
-    if (!useFrames || reduced.matches || fallback || location.protocol === 'file:') return
-    const id = ++preloadId
-    const start = Math.floor(stops[scene] * fps / groupSize)
-    const end = Math.floor(Math.round((stops[scene + 1] ?? pause) * fps) / groupSize)
-    let index = start
-    async function preload() {
-      while (id === preloadId && useFrames && !reduced.matches && index <= end) {
-        await sourceFor(index++)
-      }
-    }
-    preload()
-    preload()
-  }
-
-  async function loadSheet(index) {
-    if (index < 0 || index * groupSize > lastFrame || sheets.has(index)) return
-    const image = new Image()
-    const item = {image, ready:false}
-    sheets.set(index, item)
-    image.decoding = 'async'
-    const source = await sourceFor(index)
-    if (sheets.get(index) !== item) return
-    image.src = source
-    image.decode().then(() => {
-      if (sheets.get(index) !== item) return
-      item.ready = true
-      if (index === sheetIndex) drawFrame()
-    }).catch(() => {
-      if (sheets.get(index) !== item) return
-      // Se a folha HD falhar, tente primeiro o conjunto compacto.
-      if (hd) {
-        hd = false
-        columns = 3
-        groupSize = 6
-        preloadId++
-        for (const job of sources.values()) job.then(src => { if (src.startsWith("blob:")) URL.revokeObjectURL(src) })
-        sources.clear()
-        resetSheets()
-        canvas.width = canvas.height = 736
-        prepareFrames(targetFrame)
-        if (active >= 0) bufferScene(active)
-        return
-      }
-      // Se o navegador não ler WebP, use o MP4 local.
-      useFrames = false
-      resetSheets()
-      enableFilm()
-    })
-  }
-
-  function prepareFrames(frame) {
-    const index = Math.floor(frame / groupSize)
-    const way = Math.sign(frame - targetFrame) || direction
-    targetFrame = frame
-    focusStop(frame)
-    if (index !== sheetIndex || way !== direction) {
-      sheetIndex = index
-      direction = way
-      const ahead = [index, index + way, index + 2*way, index - way, index + 3*way]
-      if (hd) ahead.length = 4
-      for (const key of sheets.keys()) {
-        if (!ahead.includes(key)) sheets.delete(key)
-      }
-      ahead.forEach(loadSheet)
-    }
-    drawFrame()
-    if (painted < 0 || Math.abs(painted - frame) > 18) {
-      square.classList.remove('playing')
-      showStill(nearestStill())
-    } else if (painted === frame) square.classList.add('playing')
-  }
-
-  function seek() {
-    if (reduced.matches || fallback) return showStill(nearestStill())
-    if (film.readyState < 1 || film.seeking || targetFrame === sentFrame) return
-    sentFrame = targetFrame
+  async function download(i) {
+    fetching.add(i)
     try {
-      film.currentTime = (sentFrame + .12) / fps
+      const response = await fetch(fileName(i))
+      if (!response.ok) throw Error(String(response.status))
+      files.set(i, await response.blob())
     } catch {
-      sentFrame = -1
-      showStill(nearestStill())
+      failed.add(i)
+      if (target === i) queueDraw()
+    } finally {
+      fetching.delete(i)
+      pump()
     }
   }
 
-  function frameReady() {
-    if (fallback || reduced.matches || film.readyState < 2) return
-    if (Math.abs(film.currentTime * fps - targetFrame) < 3) {
-      contour(Math.round(film.currentTime * fps))
-      square.classList.add('loaded')
-      clearTimeout(watchTimer)
-    }
-    seek()
-  }
-
-  function updateFilm(t) {
-    const frame = Math.min(lastFrame, Math.round(t * fps))
-    if (useFrames && !reduced.matches && !fallback) return prepareFrames(frame)
-    if (frame === targetFrame && sentFrame >= 0 && !reduced.matches && !fallback) return
-    targetFrame = frame
-    if (!square.classList.contains('loaded')) showStill(nearestStill())
-    seek()
-    clearTimeout(watchTimer)
-    if (!fallback && !reduced.matches) {
-      watchTimer = setTimeout(() => {
-        if (film.readyState < 2 || Math.abs(film.currentTime * fps - targetFrame) > 3) {
-          showStill(nearestStill())
-        }
-      }, 420)
-    }
-  }
-
-  function enableFilm() {
-    if (reduced.matches || fallback) {
-      resetSheets()
-      showStill(nearestStill())
-    } else if (useFrames) {
-      prepareFrames(targetFrame)
-    } else if (!film.hasAttribute('src')) {
-      film.muted = true
-      film.preload = 'auto'
-      film.src = film.dataset.file
-    } else {
-      sentFrame = -1
-      seek()
+  async function decode(i) {
+    decoding.add(i)
+    let url
+    try {
+      let image
+      if (!local && window.createImageBitmap) {
+        image = await createImageBitmap(files.get(i))
+      } else {
+        image = new Image()
+        image.decoding = 'async'
+        image.src = local ? fileName(i) : (url = URL.createObjectURL(files.get(i)))
+        await image.decode()
+      }
+      if (nearby.includes(i)) {
+        decoded.set(i, image)
+        queueDraw()
+      } else image.close?.()
+    } catch {
+      failed.add(i)
+      if (target === i) queueDraw()
+    } finally {
+      if (url) URL.revokeObjectURL(url)
+      decoding.delete(i)
+      pump()
     }
   }
 
-  film.addEventListener('loadedmetadata', seek)
-  film.addEventListener('loadeddata', frameReady)
-  film.addEventListener('seeked', frameReady)
-  film.addEventListener('canplay', frameReady)
-  film.addEventListener('error', () => {
-    fallback = true
-    showStill(nearestStill())
-  })
+  // Arquivos compactados ficam disponíveis para a volta. Decodificar o filme
+  // inteiro ocuparia mais de 2 GB; mantenha somente os vizinhos do cursor.
+  function pump() {
+    if (document.hidden || !ctx) return
+    for (const i of nearby) {
+      if (decoding.size >= 3) break
+      if (!failed.has(i) && !decoded.has(i) && !decoding.has(i) && (local || files.has(i))) decode(i)
+    }
+    if (local) return
+    for (const group of [nearby, preload]) {
+      for (const i of group) {
+        if (fetching.size >= 6) return
+        if (!files.has(i) && !fetching.has(i) && !failed.has(i)) download(i)
+      }
+    }
+  }
+
+  function bufferScene(scene) {
+    preload = []
+    if (staticOnly() || local) return
+    const here = keys[scene]
+    const next = keys[Math.min(scene + 1, lastScene)]
+    const prev = keys[Math.max(0, scene - 1)]
+    preload.push(here, next, prev, ...keys)
+    // Comece com amostras distribuídas; complete os intervalos em seguida.
+    for (const stride of [8, 4, 2, 1]) {
+      for (let i = here; i < next; i += stride) preload.push(i)
+    }
+    preload = [...new Set(preload)]
+    queueMicrotask(pump)
+  }
+
+  function updateFrames(t) {
+    const frame = staticOnly() ? keys[Math.max(0, active)] : Math.min(lastFrame, Math.round(t * fps))
+    if (target === frame) return
+    if (target >= 0) direction = Math.sign(frame - target)
+    target = frame
+    if (!ctx) return showPoster()
+    nearby = [frame]
+    if (!staticOnly()) {
+      for (let step = 1; step <= 9; step++) {
+        nearby.push(frame + step * direction)
+        if (step <= 3) nearby.push(frame - step * direction)
+      }
+      nearby = nearby.filter(valid)
+    }
+    for (const [i, image] of decoded) {
+      if (nearby.includes(i)) continue
+      image.close?.()
+      decoded.delete(i)
+    }
+    if (decoded.has(frame)) drawFrame()
+    else if (staticOnly() || painted < 0 ||
+      (keys.includes(frame) && (failed.has(frame) || Math.abs(frame - painted) > 12))) showPoster()
+    pump()
+  }
+
+  function resumeFrames() {
+    target = -1
+    failed.clear()
+    bufferScene(Math.max(0, active))
+    measure()
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pump() })
+  window.addEventListener('online', resumeFrames)
 
   // As traduções da apresentação usam o seletor, o armazenamento e a
   // detecção do idioma já usados pelas páginas de licença e suporte.
@@ -435,7 +375,7 @@
     // A curva começa a ocupar a tela pouco depois de a linha do tempo sair.
     const textLane = lane > 3 && lane < 4 ? lane + .14 * Math.sin((lane - 3) * Math.PI) : lane
     displayScene(textLane)
-    updateFilm(Math.min(t, pause))
+    updateFrames(Math.min(t, pause))
     atmosphere(t, middle, exit)
     header.classList.toggle('compact', y > range + .45*height && endProgress < .58)
     brand.style.opacity = 1 - exit
@@ -478,6 +418,7 @@
   const bounded = y => Math.min(bottom, Math.max(0, y))
 
   function measure() {
+    sizeCanvas()
     height = hero.offsetHeight
     range = Math.max(1, story.offsetHeight - height)
     const inset = Math.max(0, 100 - $('.feature-copy').offsetTop)
@@ -750,12 +691,13 @@
   window.addEventListener('scroll', onScroll, {passive:true})
   window.addEventListener('pageshow', measure)
   window.addEventListener('resize', fit, {passive:true})
-  reduced.addEventListener('change', () => { release(); enableFilm(); measure() })
+  reduced.addEventListener('change', () => { release(); resumeFrames() })
   if ('ResizeObserver' in window) {
     const resize = new ResizeObserver(() => { if (labels) measure() })
     resize.observe($('.information'))
     resize.observe(footer)
     resize.observe(story)
   }
-  enableFilm()
+  sizeCanvas()
+  updateFrames(0)
 })()
