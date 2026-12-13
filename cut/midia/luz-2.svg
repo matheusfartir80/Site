@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-208 -144 2016 1188" preserveAspectRatio="none" fill="none">
+<defs><linearGradient id="glow" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#b60703" stop-opacity="0"/><stop offset=".16" stop-color="#df180b"/><stop offset=".38" stop-color="#ff2414"/><stop offset=".48" stop-color="#ff8862"/><stop offset=".6" stop-color="#f30f03"/><stop offset="1" stop-color="#b31808" stop-opacity="0"/></linearGradient></defs>
+<path d="M-460 391 C124 -226 492 2 838 153 S1426 392 1980 -202" transform="translate(0 0)" stroke="url(#glow)" stroke-width="116" opacity="0.075" style="filter:blur(29px)"/>
+<path d="M-460 391 C124 -226 492 2 838 153 S1426 392 1980 -202" transform="translate(0 0)" stroke="url(#glow)" stroke-width="38" opacity="0.14" style="filter:blur(12px)"/>
+<path d="M-460 391 C124 -226 492 2 838 153 S1426 392 1980 -202" transform="translate(0 0)" stroke="url(#glow)" stroke-width="11" opacity="0.2" style="filter:blur(5px)"/>
+<path d="M-460 391 C124 -226 492 2 838 153 S1426 392 1980 -202" transform="translate(0 0)" stroke="url(#glow)" stroke-width="2.4" opacity="0.7"/>
+<path d="M-460 391 C124 -226 492 2 838 153 S1426 392 1980 -202" transform="translate(0 7)" stroke="url(#glow)" stroke-width="1.4" opacity="0.42"/>
+<path d="M-460 391 C124 -226 492 2 838 153 S1426 392 1980 -202" transform="translate(0 -6)" stroke="url(#glow)" stroke-width="0.85" opacity="0.4"/>
+<path d="M-460 391 C124 -226 492 2 838 153 S1426 392 1980 -202" transform="translate(0 19)" stroke="url(#glow)" stroke-width="0.72" opacity="0.23"/>
+<path d="M-460 391 C124 -226 492 2 838 153 S1426 392 1980 -202" transform="translate(0 -13)" stroke="url(#glow)" stroke-width="0.85" opacity="0.26"/>
+</svg>

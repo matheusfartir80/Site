@@ -9,12 +9,8 @@ window.CUT_CONFIG = {
   LIMITE_DISPOSITIVOS: 2,
   DATA_ATUALIZACAO_ISO: "2026-11-15",
 
-  /* Somente após validação real na Google Play: URL sozinha não libera download/compra.
-     Canal único de cobrança e distribuição: Google Play Store (Dodo Payments removido). */
-  PUBLICACAO_CONFIRMADA: false,
-
-  /* Preencha com o link oficial da Google Play quando o aplicativo estiver publicado */
-  PLAY_STORE_URL: "",
+  /* Identificador da versão de produção do app Android. */
+  PLAY_STORE_URL: "https://play.google.com/store/apps/details?id=br.com.fartir.cut",
   EMAIL_SUPORTE: "",
   /* MP4 local (ex.: midia/demo-real.mp4) ou URL HTTPS. Vazio = seção oculta. */
   VIDEO_DEMONSTRACAO_URL: "midia/demo-real.mp4",

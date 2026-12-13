@@ -85,10 +85,10 @@ SITE.SERVICO_4_DESCRICAO = "Preenchimento e realce de falhas para um visual mais
 /* ---------------------------------------------------------------------
    📸  FOTOS
    Coloque as fotos novas dentro da pasta "fotos" e escreva o nome aqui.
-   DICA: a foto principal precisa ser PNG SEM FUNDO (use remove.bg)
+   DICA: use PNG ou WebP com fundo transparente para a foto principal.
    --------------------------------------------------------------------- */
 
-SITE.FOTO_PRINCIPAL = "barbeiro.png";
+SITE.FOTO_PRINCIPAL = "fotos/barbeiro-natural.webp";
 
 SITE.FOTO_CORTE_1 = "corte-1.jpg";
 SITE.FOTO_CORTE_1_NOME = "Pompadour com degradê";

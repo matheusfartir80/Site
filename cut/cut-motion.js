@@ -1,813 +1,720 @@
-/* ============================================================
-   FARTIR CUT — CONTROLADOR DE COREOGRAFIA DE SCROLL
-   Carregado exclusivamente em cut/index.html.
-   ============================================================ */
-(function () {
-  "use strict";
+(() => {
+  'use strict'
 
-  if (!document.body || document.body.getAttribute("data-page") !== "home") {
-    return;
+  const $ = selector => document.querySelector(selector)
+  const $$ = selector => Array.from(document.querySelectorAll(selector))
+  const clamp = x => Math.min(1, Math.max(0, x))
+  function phase(t, a, b) {
+    const p = clamp((t - a) / (b - a))
+    return p * p * (3 - 2 * p)
   }
 
-  /* ------------------------------------------------------------
-     1. CONFIGURAÇÃO DOS NÚMEROS E POSIÇÕES
-     ------------------------------------------------------------ */
-  var MOTION_CONFIG = {
-    desktopMinWidth: 920,
-    desktopMinHeight: 600,
-    heroShiftDesktop: 44,
-    heroShiftMobile: 14,
-    heroTiltDeg: 2.2,
+  const root = document.documentElement
+  const story = $('#story')
+  const hero = $('.hero')
+  const header = $('#topbar')
+  const brand = $('#logo')
+  const next = $('#next')
+  const cue = $('.cue')
+  const copy = $('#copy')
+  const narrow = matchMedia('(max-aspect-ratio: 11/10)')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const film = $('#movie')
+  const poster = $('#poster')
+  const square = $('.square')
+  const shade = $('.shade')
+  const spill = $('.spill')
+  const glow = $('.glow')
+  const footer = $('#final')
+  const sample = $('#sample')
+  const action = $('.last-action')
+  const demo = $('#demonstracao')
+  const watch = $('#watch')
+  const menu = $('#menu')
+  const menuKey = $('#menukey')
+  const resultLink = $('#menu [data-result]')
 
-    /* Posições originais (%) e posições agrupadas (%) dos 5 trechos na timeline da Cena C */
-    wbClips: [
-      { rawLeft: 0.00, width: 0.13, packedLeft: 0.145, time: "0:05", screenIdx: 1 },
-      { rawLeft: 0.225, width: 0.115, packedLeft: 0.282, time: "0:02", screenIdx: 2 },
-      { rawLeft: 0.435, width: 0.14, packedLeft: 0.404, time: "0:04", screenIdx: 3 },
-      { rawLeft: 0.665, width: 0.12, packedLeft: 0.551, time: "0:03", screenIdx: 0 },
-      { rawLeft: 0.865, width: 0.135, packedLeft: 0.678, time: "0:04", screenIdx: 2 }
-    ],
-    wbPickThresholds: [0.22, 0.26, 0.31, 0.36, 0.41],
-    heroPickThresholds: [0.10, 0.24, 0.40, 0.56, 0.72]
-  };
+  const stops = [0, 2.4, 5.2, 7.5, 9.83, 12.73, 14.2, 15.55]
+  const lastScene = stops.length - 1
+  const pause = stops[lastScene]
+  const sceneY = i => range * i / lastScene
+  const sceneAt = y => lastScene * clamp(y / range)
+  function filmTime(lane) {
+    const i = Math.min(Math.floor(lane), lastScene - 1)
+    return stops[i] + (stops[i + 1] - stops[i]) * (lane - i)
+  }
+  const fps = 30
+  const lastFrame = 539
+  let labels, slides = [], active = -1
+  let range = 1, height = 1, bottom = 1
+  let raf = 0, lastTick = 0, position = 0
+  let targetFrame = 0, sentFrame = -1, still = 0
+  let fallback = Boolean(navigator.connection?.saveData), watchTimer
 
-  /* ------------------------------------------------------------
-     2. UTILITÁRIOS MATEMÁTICOS
-     ------------------------------------------------------------ */
-  function clamp(v, min, max) {
-    return v < min ? min : v > max ? max : v;
+  // Um quadro leve aparece imediatamente. Se o navegador não permitir
+  // busca no MP4, as mesmas cenas continuam disponíveis como fotografias.
+  // As coordenadas vêm da câmera 3D do filme. Cada quadro inclui a
+  // face e a lateral do aparelho e, quando visíveis, os cinco cartões.
+  const silhouette = $('#contour')
+  const signature = $('.signature')
+  const stillFrames = [0, 72, 150, 220, 290, 374, 435, 466, 467]
+  let outlineFrame = -1
+  function contour(frame) {
+    const index = Math.min(467, frame)
+    if (index === outlineFrame) return
+    if ((index >= 444) !== (outlineFrame >= 444)) square.style.filter = index >= 444 ? 'url(#ink)' : ''
+    outlineFrame = index
+    const paths = window.CUT_OUTLINES[index].map((q, k) => {
+      const rx = k < 2 ? .145 : .10
+      const ry = k < 2 ? .068 : .06
+      const point = (a, b, f) => {
+        const x = q[2*a] + (q[2*b] - q[2*a]) * f
+        const y = q[2*a + 1] + (q[2*b + 1] - q[2*a + 1]) * f
+        return Math.round(x) + ' ' + Math.round(y)
+      }
+      let d = ''
+      for (let a = 0; a < 4; a++) {
+        const prev = (a + 3) % 4, next = (a + 1) % 4
+        const r1 = a % 2 ? rx : ry, r2 = a % 2 ? ry : rx
+        d += (a ? 'L' : 'M') + point(a, prev, r1) +
+          'C' + point(a, prev, r1 * .448) + ' ' + point(a, next, r2 * .448) +
+          ' ' + point(a, next, r2)
+      }
+      return d + 'Z'
+    })
+    silhouette.setAttribute('d', paths.join(''))
   }
 
-  function invLerp(a, b, v) {
-    if (b === a) return 1;
-    return clamp((v - a) / (b - a), 0, 1);
+  function showStill(index) {
+    contour(stillFrames[index])
+    if (index !== still) {
+      still = index
+      poster.style.opacity = 0
+      poster.onload = () => { poster.style.opacity = 1 }
+      poster.src = 'midia/cenas/' + index + '.jpg'
+    }
+    square.classList.remove('loaded')
   }
 
-  function lerp(a, b, t) {
-    return a + (b - a) * t;
+  function nearestStill() {
+    return targetFrame / fps > 16.22 ? 8 : Math.max(0, active)
   }
 
-  function easeOutCubic(t) {
-    var inv = 1 - clamp(t, 0, 1);
-    return 1 - inv * inv * inv;
+  // Só as folhas vizinhas permanecem decodificadas. Cada uma contém seis
+  // quadros do filme, em duas filas. Voltar usa o mesmo caminho que avançar.
+  const canvas = $('#frames')
+  const ctx = canvas.getContext('2d', {alpha:false})
+  const sheets = new Map()
+  const groupSize = 6
+  let painted = -1, direction = 1, sheetIndex = -1
+  let useFrames = Boolean(ctx && Image.prototype.decode)
+
+  function resetSheets() {
+    sheets.clear()
+    painted = sheetIndex = -1
+    square.classList.remove('playing')
   }
 
-  function easeInOutCubic(t) {
-    var x = clamp(t, 0, 1);
-    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  function drawFrame() {
+    if (!useFrames || reduced.matches || fallback || targetFrame === painted) return
+    const sheet = sheets.get(Math.floor(targetFrame / groupSize))
+    if (!sheet?.ready) return
+    const k = targetFrame % groupSize
+    const size = canvas.width
+    ctx.drawImage(sheet.image, k % 3 * size, Math.floor(k / 3) * size,
+      size, size, 0, 0, size, size)
+    contour(targetFrame)
+    painted = targetFrame
+    square.classList.add('playing')
   }
 
-  /* ------------------------------------------------------------
-     3. ESTADO E REFERÊNCIAS DO DOM
-     ------------------------------------------------------------ */
-  var dom = {};
-  var metrics = {
-    vw: window.innerWidth || 390,
-    vh: window.innerHeight || 800,
-    isRTL: false,
-    isDesktopSticky: false,
-    reducedMotion: false,
-    heroTop: 0,
-    heroHeight: 600,
-    hrsWidth: 120,
-    bridgeWidth: 20,
-    wbTop: 0,
-    wbHeight: 1000,
-    wbStageHeight: 600,
-    wbLaneWidth: 420,
-    railHeight: 240,
-    stepTops: [0, 0, 0],
-    perkTops: [],
-    offerTop: 0,
-    helpTops: [],
-    demoTop: 0,
-    demoHeight: 500,
-    demoHidden: true
-  };
-
-  var stepTexts = {
-    s1: "Escolha o vídeo original",
-    s2: "Revise os trechos",
-    s3: "Salve sem perder nitidez"
-  };
-
-  var rafId = 0;
-  var observers = [];
-
-  function queryElements() {
-    dom.html = document.documentElement;
-    dom.heroSection = document.getElementById("vantagens");
-    dom.heroOriginFill = document.querySelector("[data-hero-origin-fill]");
-    dom.heroOriginTc = document.querySelector(".hpo-tc");
-    dom.phoneBeforeMover = document.querySelector('[data-phone-mover="before"]');
-    dom.phoneAfterMover = document.querySelector('[data-phone-mover="after"]');
-    dom.hrsStrip = document.querySelector("[data-hero-raw-strip]");
-    dom.hrsTrack = dom.hrsStrip ? dom.hrsStrip.querySelector(".hrs-track") : null;
-    dom.hrsPicks = document.querySelectorAll("[data-hrs-pick]");
-    dom.hrsGaps = dom.hrsStrip ? dom.hrsStrip.querySelectorAll(".hrs-seg.is-gap") : [];
-    dom.heroPlayhead = document.querySelector("[data-hero-playhead]");
-    dom.heroProgressFill = document.querySelector("[data-hero-progress-fill]");
-    dom.phoneBridge = document.querySelector("[data-phone-bridge]");
-    dom.phoneBridgeFill = document.querySelector("[data-phone-bridge-fill]");
-    dom.phoneBridgeDot = document.querySelector("[data-phone-bridge-dot]");
-    dom.heroTakes = document.querySelectorAll("[data-hero-take]");
-
-    dom.perkCards = document.querySelectorAll("[data-perk-card]");
-
-    dom.wbSection = document.getElementById("como-funciona");
-    dom.wbTrack = document.querySelector("[data-wb-track]");
-    dom.wbSticky = document.querySelector("[data-wb-sticky]");
-    dom.wbSurface = document.querySelector("[data-wb-surface]");
-    dom.stepsGrid = document.querySelector("[data-steps-grid]");
-    dom.stepCards = document.querySelectorAll("[data-step-card]");
-    dom.stepsRail = document.querySelector(".steps-red-rail");
-    dom.stepsRailFill = document.querySelector("[data-steps-rail-fill]");
-    dom.stepsRailHead = document.querySelector("[data-steps-rail-head]");
-    dom.smsPlayhead0 = document.querySelector('[data-sms-playhead="0"]');
-    dom.smsPlayhead1 = document.querySelector('[data-sms-playhead="1"]');
-
-    dom.wbPhaseNum = document.querySelector("[data-wb-phase-num]");
-    dom.wbPhaseLabel = document.querySelector("[data-wb-phase-label]");
-    dom.wbTimecode = document.querySelector("[data-wb-timecode]");
-    dom.wbPhoneFrame = dom.wbSurface ? dom.wbSurface.querySelector(".wb-phone-frame") : null;
-    dom.wbScreens = document.querySelectorAll("[data-wb-screen]");
-    dom.wbCrop = document.querySelector("[data-wb-crop]");
-    dom.wbHudTag = document.querySelector("[data-wb-hud-tag]");
-    dom.wbHudClip = document.querySelector("[data-wb-hud-clip]");
-    dom.wbSeqSummary = document.querySelector("[data-wb-seq-summary]");
-    dom.wbSlots = document.querySelectorAll("[data-wb-slot]");
-    dom.wbLane = document.querySelector("[data-wb-lane]");
-    dom.wbClips = document.querySelectorAll("[data-wb-clip]");
-    dom.wbGaps = document.querySelectorAll("[data-wb-gap]");
-    dom.wbPlayhead = document.querySelector("[data-wb-playhead]");
-    dom.wbAudio = document.querySelector("[data-wb-audio]");
-
-    dom.demoSection = document.getElementById("demonstracao");
-    dom.demoShell = document.querySelector("[data-demo-shell]");
-
-    dom.offerBox = document.querySelector("[data-offer-box]");
-    dom.helpItems = document.querySelectorAll("[data-help-item]");
-    dom.faqDetails = document.querySelectorAll("details.faq-item");
+  // A rede adianta os arquivos compactados até a próxima parada.
+// Somente a vizinhança imediata é decodificada em imagens.
+  const sources = new Map()
+  function sourceFor(index) {
+    const url = 'midia/rolagem/' + index + '.webp' + (index >= 39 && index <= 73 ? '?v=suave6' : '')
+    if (location.protocol === 'file:' || !window.fetch || !URL.createObjectURL) return url
+    if (!sources.has(index)) {
+      const job = fetch(url).then(response => {
+        if (!response.ok) throw Error('Quadros indisponíveis')
+        return response.blob()
+      }).then(blob => URL.createObjectURL(blob)).catch(() => {
+        sources.delete(index)
+        return url
+      })
+      sources.set(index, job)
+    }
+    return sources.get(index)
   }
 
-  function refreshStepTranslations() {
-    var s1El = document.querySelector('[data-i18n="step_1_title"]');
-    var s2El = document.querySelector('[data-i18n="step_2_title"]');
-    var s3El = document.querySelector('[data-i18n="step_3_title"]');
-    if (s1El && s1El.textContent) stepTexts.s1 = s1El.textContent.trim();
-    if (s2El && s2El.textContent) stepTexts.s2 = s2El.textContent.trim();
-    if (s3El && s3El.textContent) stepTexts.s3 = s3El.textContent.trim();
+  let preloadId = 0
+  function bufferScene(scene) {
+    if (!useFrames || reduced.matches || fallback || location.protocol === 'file:') return
+    const id = ++preloadId
+    const start = Math.floor(stops[scene] * fps / groupSize)
+    const end = Math.floor((stops[scene + 1] ?? 17.99) * fps / groupSize)
+    let index = start
+    async function preload() {
+      while (id === preloadId && useFrames && !reduced.matches && index <= end) {
+        await sourceFor(index++)
+      }
+    }
+    preload()
+    preload()
   }
 
-  /* ------------------------------------------------------------
-     4. LEITURA DE MEDIDAS (READ PHASE)
-     ------------------------------------------------------------ */
-  function measureLayout() {
+  async function loadSheet(index) {
+    if (index < 0 || index * groupSize > lastFrame || sheets.has(index)) return
+    const image = new Image()
+    const item = {image, ready:false}
+    sheets.set(index, item)
+    image.decoding = 'async'
+    const source = await sourceFor(index)
+    if (sheets.get(index) !== item) return
+    image.src = source
+    image.decode().then(() => {
+      if (sheets.get(index) !== item) return
+      item.ready = true
+      if (index === sheetIndex) drawFrame()
+    }).catch(() => {
+      if (sheets.get(index) !== item) return
+      // Se o navegador não ler WebP, use o MP4 local.
+      useFrames = false
+      resetSheets()
+      enableFilm()
+    })
+  }
+
+  function prepareFrames(frame) {
+    const index = Math.floor(frame / groupSize)
+    const way = Math.sign(frame - targetFrame) || direction
+    targetFrame = frame
+    if (index !== sheetIndex || way !== direction) {
+      sheetIndex = index
+      direction = way
+      const ahead = [index, index + way, index + 2*way, index - way, index + 3*way]
+      for (const key of sheets.keys()) {
+        if (!ahead.includes(key)) sheets.delete(key)
+      }
+      ahead.forEach(loadSheet)
+    }
+    drawFrame()
+    if (painted < 0 || Math.abs(painted - frame) > 18) {
+      square.classList.remove('playing')
+      showStill(nearestStill())
+    } else if (painted === frame) square.classList.add('playing')
+  }
+
+  function seek() {
+    if (reduced.matches || fallback) return showStill(nearestStill())
+    if (film.readyState < 1 || film.seeking || targetFrame === sentFrame) return
+    sentFrame = targetFrame
     try {
-      var scrollY = window.scrollY || window.pageYOffset || 0;
-      metrics.vw = window.innerWidth || document.documentElement.clientWidth || 390;
-      metrics.vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      metrics.isRTL = document.documentElement.dir === "rtl";
+      film.currentTime = (sentFrame + .12) / fps
+    } catch {
+      sentFrame = -1
+      showStill(nearestStill())
+    }
+  }
 
-      var isMobilePreview = dom.html.classList.contains("is-mobile-preview");
-      metrics.isDesktopSticky =
-        !metrics.reducedMotion &&
-        !isMobilePreview &&
-        metrics.vw >= MOTION_CONFIG.desktopMinWidth &&
-        metrics.vh >= MOTION_CONFIG.desktopMinHeight;
+  function frameReady() {
+    if (fallback || reduced.matches || film.readyState < 2) return
+    if (Math.abs(film.currentTime * fps - targetFrame) < 3) {
+      contour(Math.round(film.currentTime * fps))
+      square.classList.add('loaded')
+      clearTimeout(watchTimer)
+    }
+    seek()
+  }
 
-      if (dom.heroSection) {
-        var hRect = dom.heroSection.getBoundingClientRect();
-        metrics.heroTop = hRect.top + scrollY;
-        metrics.heroHeight = Math.max(1, hRect.height);
-      }
-
-      if (dom.hrsTrack) {
-        metrics.hrsWidth = Math.max(40, dom.hrsTrack.clientWidth);
-      }
-
-      if (dom.phoneBridge) {
-        metrics.bridgeWidth = Math.max(12, dom.phoneBridge.clientWidth);
-      }
-
-      if (dom.wbTrack) {
-        var wRect = dom.wbTrack.getBoundingClientRect();
-        metrics.wbTop = wRect.top + scrollY;
-        metrics.wbHeight = Math.max(1, wRect.height);
-      }
-
-      if (dom.wbSticky && metrics.isDesktopSticky) {
-        metrics.wbStageHeight = Math.max(1, dom.wbSticky.clientHeight);
-      } else {
-        metrics.wbStageHeight = metrics.vh * 0.7;
-      }
-
-      if (dom.wbLane) {
-        metrics.wbLaneWidth = Math.max(200, dom.wbLane.clientWidth);
-      }
-
-      if (dom.stepsRail) {
-        metrics.railHeight = Math.max(60, dom.stepsRail.clientHeight);
-      }
-
-      for (var i = 0; i < dom.stepCards.length; i++) {
-        var sRect = dom.stepCards[i].getBoundingClientRect();
-        metrics.stepTops[i] = sRect.top + scrollY;
-      }
-
-      metrics.perkTops = [];
-      for (var pIdx = 0; pIdx < dom.perkCards.length; pIdx++) {
-        metrics.perkTops[pIdx] = dom.perkCards[pIdx].getBoundingClientRect().top + scrollY;
-      }
-
-      if (dom.offerBox) {
-        metrics.offerTop = dom.offerBox.getBoundingClientRect().top + scrollY;
-      }
-
-      metrics.helpTops = [];
-      for (var hIdx = 0; hIdx < dom.helpItems.length; hIdx++) {
-        metrics.helpTops[hIdx] = dom.helpItems[hIdx].getBoundingClientRect().top + scrollY;
-      }
-
-      if (dom.demoSection) {
-        metrics.demoHidden = Boolean(dom.demoSection.hidden);
-        if (!metrics.demoHidden) {
-          var dRect = dom.demoSection.getBoundingClientRect();
-          metrics.demoTop = dRect.top + scrollY;
-          metrics.demoHeight = Math.max(1, dRect.height);
+  function updateFilm(t) {
+    const frame = Math.min(lastFrame, Math.round(t * fps))
+    if (useFrames && !reduced.matches && !fallback) return prepareFrames(frame)
+    if (frame === targetFrame && sentFrame >= 0 && !reduced.matches && !fallback) return
+    targetFrame = frame
+    if (!square.classList.contains('loaded')) showStill(nearestStill())
+    seek()
+    clearTimeout(watchTimer)
+    if (!fallback && !reduced.matches) {
+      watchTimer = setTimeout(() => {
+        if (film.readyState < 2 || Math.abs(film.currentTime * fps - targetFrame) > 3) {
+          showStill(nearestStill())
         }
-      }
-    } catch (err) {
-      fallbackToStatic();
+      }, 420)
     }
   }
 
-  /* ------------------------------------------------------------
-     5. CENA A — TRANSFORMAÇÃO DO HERO (RENDER)
-     ------------------------------------------------------------ */
-  function renderHeroScene(p) {
-    var clamped = clamp(p, 0, 1);
-    var eased = easeOutCubic(clamped);
-    var dirSign = metrics.isRTL ? -1 : 1;
-
-    /* Linha vermelha de origem acima do título */
-    if (dom.heroOriginFill) {
-      var originScale = lerp(0.18, 1, eased);
-      dom.heroOriginFill.style.transform = "scaleX(" + originScale.toFixed(3) + ")";
-    }
-    if (dom.heroOriginTc) {
-      var secs = Math.round(lerp(0, 39, clamped));
-      dom.heroOriginTc.textContent = "00:00:" + (secs < 10 ? "0" + secs : String(secs));
-    }
-
-    /* Deslocamento sutil e alinhamento dos dois celulares (até 48px desktop, 16px mobile) */
-    var maxShift = metrics.vw >= MOTION_CONFIG.desktopMinWidth ? MOTION_CONFIG.heroShiftDesktop : MOTION_CONFIG.heroShiftMobile;
-    var yBefore = lerp(0, -maxShift * 0.45, clamped);
-    var yAfter = lerp(6, -maxShift * 0.85, clamped);
-    var rotBefore = lerp(-MOTION_CONFIG.heroTiltDeg, 0, eased);
-    var rotAfter = lerp(MOTION_CONFIG.heroTiltDeg, 0, eased);
-    var scaleAfter = lerp(0.985, 1.0, eased);
-
-    if (dom.phoneBeforeMover) {
-      dom.phoneBeforeMover.style.transform =
-        "translate3d(0," + yBefore.toFixed(1) + "px,0) rotate(" + rotBefore.toFixed(2) + "deg)";
-    }
-    if (dom.phoneAfterMover) {
-      dom.phoneAfterMover.style.transform =
-        "translate3d(0," + yAfter.toFixed(1) + "px,0) scale(" + scaleAfter.toFixed(3) + ") rotate(" + rotAfter.toFixed(2) + "deg)";
-    }
-
-    /* Playhead cruzando a faixa de miniaturas no celular 1 */
-    if (dom.heroPlayhead) {
-      var phX = lerp(2, Math.max(4, metrics.hrsWidth - 4), clamped);
-      dom.heroPlayhead.style.transform = "translate3d(" + phX.toFixed(1) + "px,0,0)";
-    }
-
-    if (dom.heroProgressFill) {
-      var progScale = lerp(0.22, 1, clamped);
-      dom.heroProgressFill.style.transform = "scaleX(" + progScale.toFixed(3) + ")";
-    }
-
-    /* 5 regiões ganham contornos vermelhos; intervalos vazios perdem destaque */
-    var dimGaps = clamped > 0.28;
-    for (var g = 0; g < dom.hrsGaps.length; g++) {
-      dom.hrsGaps[g].classList.toggle("is-dimmed", dimGaps);
-    }
-
-    var activeHeadIdx = -1;
-    for (var k = 0; k < dom.hrsPicks.length; k++) {
-      var isMarked = clamped >= MOTION_CONFIG.heroPickThresholds[k];
-      dom.hrsPicks[k].classList.toggle("is-marked", isMarked);
-      if (isMarked) activeHeadIdx = k;
-    }
-
-    /* Traço curto vermelho que une origem e seleção */
-    var bridgeP = invLerp(0.08, 0.82, clamped);
-    if (dom.phoneBridgeFill) {
-      dom.phoneBridgeFill.style.transform = "scaleX(" + lerp(0.18, 1, bridgeP).toFixed(3) + ")";
-    }
-    if (dom.phoneBridgeDot) {
-      var dotX = lerp(2, Math.max(4, metrics.bridgeWidth - 2), bridgeP) * dirSign;
-      dom.phoneBridgeDot.style.transform = "translate3d(" + dotX.toFixed(1) + "px,0,0)";
-    }
-
-    /* Os 5 .take-item no celular 2 recebem as seleções organizadas */
-    for (var t = 0; t < dom.heroTakes.length; t++) {
-      var takeEl = dom.heroTakes[t];
-      var selected = clamped >= MOTION_CONFIG.heroPickThresholds[t];
-      takeEl.classList.toggle("is-selected", selected);
-      takeEl.classList.toggle("is-waiting", !selected && clamped > 0.02);
-      takeEl.classList.toggle("is-active-head", t === activeHeadIdx && clamped < 0.92);
-    }
-  }
-
-  /* ------------------------------------------------------------
-     6. CENA C — A MESA DE EDIÇÃO (RENDER)
-     ------------------------------------------------------------ */
-  function renderWorkbenchScene(p) {
-    var clamped = clamp(p, 0, 1);
-
-    /* 1. Passo ativo na coluna de narrativa (0..2) */
-    var activeStep = clamped < 0.34 ? 0 : clamped < 0.74 ? 1 : 2;
-    for (var s = 0; s < dom.stepCards.length; s++) {
-      dom.stepCards[s].classList.toggle("is-active", s === activeStep);
-    }
-
-    /* Linha vermelha lateral que liga as 3 etapas */
-    if (dom.stepsRailFill) {
-      var railScale = clamp(lerp(0.12, 1, clamped), 0.12, 1);
-      dom.stepsRailFill.style.transform = "scaleY(" + railScale.toFixed(3) + ")";
-    }
-    if (dom.stepsRailHead) {
-      var headY = lerp(6, Math.max(12, metrics.railHeight - 6), clamped);
-      dom.stepsRailHead.style.transform = "translate3d(0," + headY.toFixed(1) + "px,0)";
-    }
-
-    /* No celular / fluxo compacto, anima também os playheads dos quadros móveis */
-    if (!metrics.isDesktopSticky || !dom.wbSurface) {
-      if (dom.smsPlayhead0) {
-        var pStep0 = invLerp(0.0, 0.42, clamped);
-        dom.smsPlayhead0.style.left = lerp(12, 86, pStep0).toFixed(1) + "%";
-      }
-      if (dom.smsPlayhead1) {
-        var pStep1 = invLerp(0.28, 0.78, clamped);
-        dom.smsPlayhead1.style.left = lerp(16, 88, pStep1).toFixed(1) + "%";
-      }
-      return;
-    }
-
-    /* 2. Rótulo de fase conforme a tabela de progresso:
-          0.00–0.20: Escolha o vídeo original
-          0.20–0.45: Escolha → revise
-          0.45–0.68: Revise os trechos
-          0.68–0.85: Revise → salve
-          0.85–1.00: Salve sem perder nitidez */
-    var phaseNumTxt = "01 / 03";
-    var phaseLabelTxt = stepTexts.s1;
-    var arrow = metrics.isRTL ? " ← " : " → ";
-
-    if (clamped < 0.20) {
-      phaseNumTxt = "01 / 03";
-      phaseLabelTxt = stepTexts.s1;
-    } else if (clamped < 0.45) {
-      phaseNumTxt = "01 → 02";
-      phaseLabelTxt = stepTexts.s1 + arrow + stepTexts.s2;
-    } else if (clamped < 0.68) {
-      phaseNumTxt = "02 / 03";
-      phaseLabelTxt = stepTexts.s2;
-    } else if (clamped < 0.85) {
-      phaseNumTxt = "02 → 03";
-      phaseLabelTxt = stepTexts.s2 + arrow + stepTexts.s3;
+  function enableFilm() {
+    if (reduced.matches || fallback) {
+      resetSheets()
+      showStill(nearestStill())
+    } else if (useFrames) {
+      prepareFrames(targetFrame)
+    } else if (!film.hasAttribute('src')) {
+      film.muted = true
+      film.preload = 'auto'
+      film.src = film.dataset.file
     } else {
-      phaseNumTxt = "03 / 03";
-      phaseLabelTxt = stepTexts.s3;
-    }
-
-    if (dom.wbPhaseNum) dom.wbPhaseNum.textContent = phaseNumTxt;
-    if (dom.wbPhaseLabel) dom.wbPhaseLabel.textContent = phaseLabelTxt;
-
-    /* 3. Fase 0.00–0.20: Faixa contínua entra e se encaixa na área de edição */
-    var enterP = easeOutCubic(invLerp(0.0, 0.18, clamped));
-    if (dom.wbLane) {
-      var laneEnterX = lerp(28, 0, enterP) * (metrics.isRTL ? -1 : 1);
-      var laneOpacity = lerp(0.45, 1, enterP);
-      dom.wbLane.style.transform = "translate3d(" + laneEnterX.toFixed(1) + "px,0,0)";
-      dom.wbLane.style.opacity = laneOpacity.toFixed(2);
-    }
-
-    /* 4. Fase 0.20–0.45: Playhead percorre a faixa; 5 seleções recebem bordas vermelhas
-       5. Fase 0.45–0.68: Intervalos não selecionados recuam 12px e somem; trechos se aproximam
-       6. Fase 0.68–0.85: Pontas de um trecho ajustam poucos pixels; sequência fica alinhada
-       7. Fase 0.85–1.00: Moldura final se estabiliza, destaque vermelho termina */
-    var collapseP = easeInOutCubic(invLerp(0.46, 0.66, clamped));
-    var trimP = Math.sin(invLerp(0.68, 0.84, clamped) * Math.PI);
-    var trimSettled = easeOutCubic(invLerp(0.72, 0.85, clamped));
-    var finalP = easeOutCubic(invLerp(0.85, 0.96, clamped));
-
-    /* Intervalos não selecionados recuam 12px e somem */
-    for (var g = 0; g < dom.wbGaps.length; g++) {
-      var gapEl = dom.wbGaps[g];
-      var gapY = lerp(0, 12, collapseP);
-      var gapScaleY = lerp(1, 0.82, collapseP);
-      var gapOp = lerp(1, 0, collapseP);
-      gapEl.style.transform = "translate3d(0," + gapY.toFixed(1) + "px,0) scaleY(" + gapScaleY.toFixed(3) + ")";
-      gapEl.style.opacity = gapOp.toFixed(2);
-    }
-
-    /* Trechos selecionados se aproximam via transform: translate3d */
-    var laneW = metrics.wbLaneWidth;
-    var activeScreenIdx = 0;
-    var activeClipNumber = 1;
-
-    for (var c = 0; c < dom.wbClips.length; c++) {
-      var clipEl = dom.wbClips[c];
-      var cfg = MOTION_CONFIG.wbClips[c];
-      var isMarked = clamped >= MOTION_CONFIG.wbPickThresholds[c];
-      var isStabilized = clamped >= 0.87;
-      var isTrimTarget = c === 2 && clamped >= 0.68 && clamped < 0.86;
-
-      if (isMarked) {
-        activeScreenIdx = cfg.screenIdx;
-        activeClipNumber = c + 1;
-      }
-
-      /* Deslocamento horizontal do estado bruto para a sequência agrupada */
-      var deltaNorm = (cfg.packedLeft - cfg.rawLeft) * collapseP;
-      var dxPx = deltaNorm * laneW;
-
-      /* Ajuste fino de pontas (0.68–0.85): trecho 3 ajusta alguns pixels e os seguintes acompanham */
-      var trimShiftPx = 0;
-      var trimScaleX = 1;
-      if (c === 2 && clamped >= 0.68) {
-        trimScaleX = 1 - 0.045 * trimSettled + 0.02 * trimP;
-      } else if (c > 2 && clamped >= 0.68) {
-        trimShiftPx = -3.5 * trimSettled + 1.5 * trimP;
-      }
-
-      clipEl.style.transform =
-        "translate3d(" + (dxPx + trimShiftPx).toFixed(1) + "px,0,0) scaleX(" + trimScaleX.toFixed(3) + ")";
-
-      clipEl.classList.toggle("is-marked", isMarked && !isStabilized);
-      clipEl.classList.toggle("is-stabilized", isStabilized);
-      clipEl.classList.toggle("is-trim-active", isTrimTarget);
-
-      /* Sincroniza a lista de 5 takes no painel superior */
-      if (dom.wbSlots[c]) {
-        dom.wbSlots[c].classList.toggle("is-picked", isMarked);
-        dom.wbSlots[c].classList.toggle("is-packed", collapseP > 0.6);
-        dom.wbSlots[c].classList.toggle("is-trimming", isTrimTarget);
-      }
-    }
-
-    /* Posição do Playhead vermelho ao longo das fases */
-    if (dom.wbPlayhead) {
-      var playheadNorm = 0.02;
-      if (clamped < 0.20) {
-        playheadNorm = lerp(0.0, 0.04, invLerp(0.0, 0.20, clamped));
-      } else if (clamped < 0.45) {
-        playheadNorm = lerp(0.04, 0.96, invLerp(0.20, 0.44, clamped));
-      } else if (clamped < 0.68) {
-        /* Acompanha o agrupamento até a borda do trecho 3 na sequência */
-        playheadNorm = lerp(0.96, 0.54, collapseP);
-      } else if (clamped < 0.85) {
-        /* Permanece na ponta ajustada do trecho 3 e avança ao fim da sequência */
-        playheadNorm = lerp(0.54, 0.81, invLerp(0.68, 0.85, clamped));
-      } else {
-        playheadNorm = 0.81;
-      }
-
-      var phPx = playheadNorm * laneW;
-      dom.wbPlayhead.style.transform = "translate3d(" + phPx.toFixed(1) + "px,0,0)";
-      dom.wbPlayhead.style.opacity = clamped >= 0.92 ? "0.45" : "1";
-    }
-
-    /* Faixa de áudio/música acompanha o agrupamento da sequência */
-    if (dom.wbAudio) {
-      var audioScaleX = lerp(1, 0.68, collapseP);
-      dom.wbAudio.style.transform = "scaleX(" + audioScaleX.toFixed(3) + ")";
-    }
-
-    /* Monitor do celular e HUD */
-    if (clamped >= 0.85) {
-      activeScreenIdx = 3;
-    }
-    for (var scr = 0; scr < dom.wbScreens.length; scr++) {
-      dom.wbScreens[scr].classList.toggle("is-visible", scr === activeScreenIdx);
-    }
-
-    if (dom.wbCrop) {
-      dom.wbCrop.classList.toggle("is-locked", clamped >= 0.65);
-    }
-    if (dom.wbPhoneFrame) {
-      dom.wbPhoneFrame.classList.toggle("is-final-locked", finalP > 0.5);
-    }
-
-    if (dom.wbTimecode) {
-      if (clamped < 0.45) {
-        dom.wbTimecode.textContent = "01:00:00";
-      } else if (clamped < 0.85) {
-        dom.wbTimecode.textContent = "00:00:39";
-      } else {
-        dom.wbTimecode.textContent = "0:39 · OK";
-      }
-    }
-
-    if (dom.wbHudTag) {
-      dom.wbHudTag.textContent = clamped < 0.48 ? "RAW · 1:00:00" : clamped < 0.85 ? "SEQ · 20 CLIPS" : "0:39";
-    }
-    if (dom.wbHudClip) {
-      var clipCfg = MOTION_CONFIG.wbClips[clamp(activeClipNumber - 1, 0, 4)];
-      dom.wbHudClip.textContent = clamped >= 0.85 ? "0:39 READY" : "#0" + activeClipNumber + " · " + clipCfg.time;
+      sentFrame = -1
+      seek()
     }
   }
 
-  /* ------------------------------------------------------------
-     7. CENA D — DEMONSTRAÇÃO (RENDER)
-     ------------------------------------------------------------ */
-  function renderDemoScene(p) {
-    if (!dom.demoShell || metrics.demoHidden) return;
-    var eased = easeOutCubic(clamp(p, 0, 1));
-    var scale = lerp(0.96, 1.0, eased);
-    var opacity = lerp(0.6, 1.0, eased);
-    dom.demoShell.style.transform = "scale(" + scale.toFixed(3) + ")";
-    dom.demoShell.style.opacity = opacity.toFixed(2);
+  film.addEventListener('loadedmetadata', seek)
+  film.addEventListener('loadeddata', frameReady)
+  film.addEventListener('seeked', frameReady)
+  film.addEventListener('canplay', frameReady)
+  film.addEventListener('error', () => {
+    fallback = true
+    showStill(nearestStill())
+  })
+
+  // As traduções da apresentação usam o seletor, o armazenamento e a
+  // detecção do idioma já usados pelas páginas de licença e suporte.
+  function translate({detail: {lang}}) {
+    labels = window.CUT_SCENES[lang] || window.CUT_SCENES['pt-BR']
+    copy.dir = lang === 'ar' ? 'rtl' : 'ltr'
+    copy.classList.toggle('plain', /^(ru|tr|ar|hi|ko|ja|zh-CN|de)$/.test(lang))
+    cue.dir = copy.dir
+    $$('[data-result]').forEach(el => { el.textContent = labels.result })
+    $('[data-back]').textContent = labels.back
+    resultLink.hidden = demo.hidden
+    slides = labels.scenes.map(([tag, lead, action, desc], i) => {
+      const panel = document.createElement('div')
+      panel.className = 'scene'
+      const title = document.createElement(i ? 'h2' : 'h1')
+      title.className = 'title'
+      title.append(text('span', 'lead', lead), ' ', text('b', 'action', action))
+      panel.append(text('p', 'kicker', tag), title, text('p', 'desc', desc))
+      return panel
+    })
+    copy.replaceChildren(...slides)
+    active = -1
+    fit()
+    document.fonts.ready.then(fit)
   }
 
-  /* ------------------------------------------------------------
-     8. ATUALIZAÇÃO DE SCROLL (SINGLE RAF)
-     ------------------------------------------------------------ */
-  function updateOnScroll() {
-    rafId = 0;
-    if (metrics.reducedMotion) return;
+  function text(tag, cls, value) {
+    const el = document.createElement(tag)
+    el.className = cls
+    el.textContent = value
+    return el
+  }
 
-    try {
-      var scrollY = window.scrollY || window.pageYOffset || 0;
+  function fit() {
+    if (!labels) return
+    const titles = slides.map(s => s.querySelector('.title'))
+    titles.forEach(t => { t.style.fontSize = '' })
+    const price = $('.amount strong')
+    price.style.fontSize = ''
+    const available = slides[0].clientWidth * .987
+    const sizes = titles.map(title => {
+      const [a,b] = title.children
+      const px = parseFloat(getComputedStyle(title).fontSize)
+      const needed = narrow.matches
+        ? a.scrollWidth + b.scrollWidth + px * .28
+        : Math.max(a.scrollWidth, b.scrollWidth * 1.03)
+      return px * Math.min(1, available / Math.max(1, needed))
+    })
+    const priceScale = $('.deal').clientWidth / Math.max(price.offsetWidth, 1)
+    if (priceScale < 1) price.style.fontSize = parseFloat(getComputedStyle(price).fontSize) * priceScale * .96 + 'px'
+    titles.forEach((title, i) => { title.style.fontSize = sizes[i] + 'px' })
+    updateCue()
+    measure()
+  }
 
-      /* Progresso da Cena A (Hero) */
-      var heroTravel = Math.max(120, metrics.heroHeight * 0.72);
-      var pHero = clamp((scrollY - metrics.heroTop) / heroTravel, 0, 1);
-      renderHeroScene(pHero);
+  function updateCue() {
+    const first = active <= 0
+    const last = active === slides.length - 1
+    next.classList.toggle('first', first)
+    next.classList.toggle('last', last)
+    cue.textContent = last ? window.CUT_I18N.STRINGS[root.lang].nav_perks
+      : first ? labels.scroll : labels.more
+  }
 
-      /* Progresso da Cena C (Mesa de Edição) */
-      var pWb = 0;
-      if (metrics.isDesktopSticky) {
-        var denom = Math.max(1, metrics.wbHeight - metrics.wbStageHeight);
-        pWb = clamp((scrollY - metrics.wbTop + 84) / denom, 0, 1);
-      } else {
-        var mobileDenom = Math.max(1, metrics.wbHeight - metrics.vh * 0.45);
-        pWb = clamp((scrollY - (metrics.wbTop - metrics.vh * 0.35)) / mobileDenom, 0, 1);
-      }
-      renderWorkbenchScene(pWb);
-
-      /* Progresso da Cena D (Demonstração: escala 0.96 -> 1 e opacidade 0.6 -> 1) */
-      if (!metrics.demoHidden && dom.demoShell) {
-        var demoStart = metrics.demoTop - metrics.vh * 0.88;
-        var demoEnd = metrics.demoTop - metrics.vh * 0.28;
-        var pDemo = invLerp(demoStart, demoEnd, scrollY);
-        renderDemoScene(pDemo);
-      }
-
-      /* Verificação síncrona de entrada para Cenas B, E e F (garante revelação imediata em âncoras e saltos rápidos) */
-      var perkTrigger = scrollY + metrics.vh * 0.85;
-      for (var pk = 0; pk < dom.perkCards.length; pk++) {
-        if (metrics.perkTops[pk] !== undefined && metrics.perkTops[pk] <= perkTrigger) {
-          dom.perkCards[pk].classList.add("is-revealed");
-        }
-      }
-
-      var blockTrigger = scrollY + metrics.vh * 0.88;
-      if (dom.offerBox && metrics.offerTop <= blockTrigger) {
-        dom.offerBox.classList.add("is-revealed");
-      }
-
-      for (var hk = 0; hk < dom.helpItems.length; hk++) {
-        if (metrics.helpTops[hk] !== undefined && metrics.helpTops[hk] <= blockTrigger) {
-          dom.helpItems[hk].classList.add("is-revealed");
-        }
-      }
-    } catch (err) {
-      fallbackToStatic();
+  // Cada ponto de repouso tem uma frase e um quadro próprios.
+  function displayScene(lane) {
+    const scene = Math.round(lane)
+    if (scene !== active) {
+      active = scene
+      bufferScene(scene)
+      slides.forEach((panel, i) => panel.setAttribute('aria-hidden', String(i !== active)))
+      updateCue()
     }
+    if (reduced.matches) lane = scene
+    slides.forEach((panel, i) => {
+      const distance = i - lane
+      const d = Math.abs(distance)
+      const visible = d < .71
+      panel.classList.toggle('is-shown', visible)
+      if (!visible) return
+      panel.style.opacity = 1 - phase(d, .29, .71)
+      panel.style.transform = 'translate3d(0,' + (distance * 111 - 50) + '%,0)'
+    })
+  }
+
+  // Luzes da página. Os dois reflexos são vetores locais pré-compostos.
+  const trails = $('.trails')
+  const near = $('.near')
+  const far = $('.far')
+  const dust = $('.embers')
+  let seed = 187
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647
+  for (let i = 0; i < 20; i++) {
+    const spark = document.createElement('i')
+    spark.style.left = 100 * random() + '%'
+    spark.style.top = 100 * random() + '%'
+    spark.style.width = 1 + random() ** 3 * 2.4 + 'px'
+    spark.style.opacity = random() ** 2 * .52 + .1
+    dust.append(spark)
+  }
+
+  function atmosphere(t, dim, exit) {
+    if (reduced.matches) return
+    const v = t / 18
+    const a = Math.sin(t * .8), b = Math.cos(.69 * t)
+    const cut = phase(t, 1.25, 2.1) * (1 - phase(t, 2.4, 3.9))
+    const curve = phase(t, 7.84, 9.36) * (1 - phase(t, 9.8, 11.7))
+    near.style.transform = 'translate(' + (-5 + 9*v) + '%, ' + (-5 - 4*a - 3*curve) + '%) rotate(' + (a*4 - 2) + 'deg)'
+    far.style.transform = 'translate(' + (4 - 10*v) + '%, ' + (-6 + 3*b) + '%) rotate(' + (-6 + b*4) + 'deg)'
+    trails.style.opacity = (.30 + .045*a + .06*cut + .065*curve) * (1 - .45*dim) * (1 - exit)
+    dust.style.transform = 'translate(' + (-63 + v*132) + 'px, ' + (55 - v*117) + 'px) rotate(' + (-8 + v*13) + 'deg)'
+    trails.classList.toggle('rest', t >= 17.36)
+  }
+
+  function paint(y) {
+    const outgoing = phase(y, range, range + .74 * height)
+    const endProgress = clamp(1 - (bottom - y) / height)
+    const incoming = phase(endProgress, .25, .74)
+    const middle = outgoing * (1 - incoming)
+    const exit = phase(endProgress, .35, .85)
+    const lane = sceneAt(y)
+    const t = filmTime(lane) + (18 - pause) * clamp((endProgress - .19) / .81)
+    const portrait = narrow.matches
+    // A curva começa a ocupar a tela pouco depois de a linha do tempo sair.
+    const textLane = lane > 3 && lane < 4 ? lane + .14 * Math.sin((lane - 3) * Math.PI) : lane
+    displayScene(textLane)
+    updateFilm(Math.min(t, pause))
+    atmosphere(t, middle, exit)
+    header.classList.toggle('compact', y > range + .45*height && endProgress < .58)
+    brand.style.opacity = 1 - exit
+    brand.style.visibility = exit === 1 ? 'hidden' : 'visible'
+    hero.style.opacity = 1 - outgoing
+    // A assinatura final é o arquivo de marca transparente, sem a luz do filme.
+    // A marca acompanha a saída de Contato e desacelera ao chegar ao centro.
+    const logoIn = phase(endProgress, 0, .8)
+    const distance = (portrait ? .68 : .69) - endProgress
+    const lift = distance > .1 ? distance : .1 * Math.max(0, (distance + .1) / .2) ** 2
+    signature.style.opacity = phase(endProgress, 0, .12)
+    signature.style.transform = 'translate(-50%, calc(-50% + ' + (height * lift) + 'px)) scale(' + (.79 + .21 * logoIn) + ')'
+    const dim = 1 - outgoing
+    const back = (1 - exit) * (1 - .92 * middle)
+    square.style.opacity = dim
+    spill.style.opacity = back
+    glow.style.opacity = .53 * back
+    shade.style.opacity = back
+    // Alarga o enquadramento somente quando os cinco materiais se abrem.
+    const fan = phase(t,3.53,4.46) * (1 - phase(t,5.56,6.43))
+    const room = portrait ? 0 : .061 * (1 - phase(t,0,1.65)) + .04 * phase(t,15.3,16.1) * (1-exit)
+    const vertical = portrait ? 34 + 6 * exit : 50 - 6 * exit
+    const slide = 18 * outgoing * middle
+    square.style.left = (portrait ? 50 : 72.2 - 22.2 * exit) + '%'
+    square.style.top = vertical - slide + '%'
+    square.style.setProperty('--visual', 115 - 15*fan)
+    square.style.transform = 'translate(-50%, ' + (-50 + room*33) + '%) scale(' + (1-room) + ')'
+    action.style.opacity = phase(endProgress, .29, .57)
+    action.style.transform = 'translateY(' + (-height * .26 * (1 - phase(endProgress, .61, 1))) + 'px)'
+  }
+
+  // Uma única posição dirige a página, as legendas e o vídeo. O deslocamento
+  // acumulado fica limitado para um gesto forte não atravessar várias cenas.
+  let destination = 0, driving = false, speed = 0, written = 0
+  let touch = null, benefitsY = 0
+  // A primeira tela de vantagens é a última parada guiada.
+  const stopY = i => i > lastScene ? benefitsY : sceneY(Math.max(0, i))
+  const nearestStop = y => y > (range + benefitsY) / 2 ? lastScene + 1 : Math.round(sceneAt(y))
+  const guided = (y, direction) => y < benefitsY - 1 || (y <= benefitsY + 1 && direction < 0)
+  const bounded = y => Math.min(bottom, Math.max(0, y))
+
+  function measure() {
+    height = hero.offsetHeight
+    range = Math.max(1, story.offsetHeight - height)
+    const inset = Math.max(0, 100 - $('.feature-copy').offsetTop)
+    benefitsY = story.offsetHeight - inset
+    bottom = Math.max(range + 1, root.scrollHeight - innerHeight)
+    if (!driving) position = bounded(scrollY)
+    destination = bounded(destination)
+    paint(position)
+  }
+
+  function release() {
+    driving = false
+    flowing = false
+    speed = 0
+    position = bounded(scrollY)
+  }
+
+  function tick(now) {
+    raf = 0
+    const dt = Math.min(.045, Math.max(.001, (now - lastTick) / 1000))
+    lastTick = now
+    if (driving) {
+      const delta = destination - position
+      const limit = height * (position < range ? .73 : 1.08)
+      let aim = Math.sign(delta) * Math.min(limit, Math.abs(delta) * 12)
+      if (flowing && touch?.free) {
+        // Com o dedo na tela, acompanhe o arrasto de perto.
+        aim = 2.1 * height * Math.tanh(delta * 17 / (2.1 * height))
+      } else if (flowing) {
+        // Ao soltar, a velocidade cai numa curva quadrática até o repouso.
+        // A distância restante determina a velocidade, sem um trecho de cruzeiro.
+        const remaining = Math.abs(delta) / (.82 * height)
+        aim = Math.sign(delta) * 2.32 * height * Math.pow(remaining, 2 / 3)
+      }
+      speed += (aim - speed) * (1 - Math.exp(-dt * (flowing && touch?.free ? 31 : 26)))
+      const step = Math.min(Math.abs(delta), Math.abs(speed) * dt)
+      position = Math.abs(delta) < .6 ? destination : position + Math.sign(delta) * step
+      window.scrollTo({top: position, behavior: 'instant'})
+      written = scrollY
+      if (Math.abs(destination - position) < .01) release()
+    } else {
+      position = bounded(scrollY)
+    }
+    paint(position)
+    if (driving) requestTick()
   }
 
   function requestTick() {
-    if (metrics.reducedMotion) return;
-    if (!rafId) {
-      rafId = window.requestAnimationFrame(updateOnScroll);
-    }
+    if (raf) return
+    if (!driving) lastTick = performance.now()
+    raf = requestAnimationFrame(tick)
   }
 
-  /* ------------------------------------------------------------
-     9. INTERSECTION OBSERVERS (ENTRADAS CENA B, E, F)
-     ------------------------------------------------------------ */
-  function setupRevealObservers() {
-    for (var i = 0; i < observers.length; i++) {
-      observers[i].disconnect();
-    }
-    observers = [];
-
-    if (metrics.reducedMotion || typeof IntersectionObserver === "undefined") {
-      revealAllStatic();
-      return;
-    }
-
-    /* Cena B: revelar cada vantagem quando entrar entre 85% e 65% da altura da tela (uma vez por visita) */
-    var perkObserver = new IntersectionObserver(
-      function (entries) {
-        for (var e = 0; e < entries.length; e++) {
-          if (entries[e].isIntersecting) {
-            entries[e].target.classList.add("is-revealed");
-            perkObserver.unobserve(entries[e].target);
-          }
-        }
-      },
-      { root: null, rootMargin: "0px 0px -15% 0px", threshold: 0.15 }
-    );
-
-    for (var p = 0; p < dom.perkCards.length; p++) {
-      perkObserver.observe(dom.perkCards[p]);
-    }
-    observers.push(perkObserver);
-
-    /* Cena E (#licenca) e Cena F (#ajuda) */
-    var blockObserver = new IntersectionObserver(
-      function (entries) {
-        for (var e = 0; e < entries.length; e++) {
-          if (entries[e].isIntersecting) {
-            entries[e].target.classList.add("is-revealed");
-            blockObserver.unobserve(entries[e].target);
-          }
-        }
-      },
-      { root: null, rootMargin: "0px 0px -12% 0px", threshold: 0.15 }
-    );
-
-    if (dom.offerBox) {
-      blockObserver.observe(dom.offerBox);
-    }
-    for (var h = 0; h < dom.helpItems.length; h++) {
-      blockObserver.observe(dom.helpItems[h]);
-    }
-    observers.push(blockObserver);
+  function onScroll() {
+    if (Math.abs(scrollY - written) < 1 && (driving || Math.abs(scrollY - position) < 1)) return
+    release()
+    requestTick()
   }
 
-  function revealAllStatic() {
-    if (dom.html) {
-      dom.html.classList.add("is-hero-entered");
+  function scrollToPosition(top) {
+    if (reduced.matches) {
+      window.scrollTo({top, behavior: 'instant'})
+      release()
+      paint(position)
+      return
     }
-    for (var p = 0; p < dom.perkCards.length; p++) {
-      dom.perkCards[p].classList.add("is-revealed");
+    if (!driving) {
+      speed = 0
+      written = scrollY
+      position = bounded(scrollY)
+      lastTick = performance.now()
     }
-    if (dom.offerBox) {
-      dom.offerBox.classList.add("is-revealed");
-    }
-    for (var h = 0; h < dom.helpItems.length; h++) {
-      dom.helpItems[h].classList.add("is-revealed");
-    }
-    renderHeroScene(1);
-    renderWorkbenchScene(1);
-    renderDemoScene(1);
+    destination = bounded(top)
+    driving = true
+    requestTick()
   }
 
-  function fallbackToStatic() {
-    try {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
+  function goScene(i) {
+    flowing = false
+    scrollToPosition(stopY(i))
+  }
+
+  // Depois das cenas não há paradas. O deslocamento segue o dedo e a
+  // distância pendente é limitada para não acumular vários gestos rápidos.
+  let flowing = false
+  function glide(distance, tail = false) {
+    if (!distance) return
+    const y = driving ? position : scrollY
+    const pending = flowing && driving ? destination - y : 0
+    const reverse = pending * distance < 0
+    if (reverse) speed = 0
+    const wanted = (reverse ? 0 : pending) + distance
+    const cap = height * (tail ? .82 : .61)
+    const offset = Math.sign(wanted) * Math.min(cap, Math.abs(wanted))
+    flowing = true
+    scrollToPosition(Math.max(benefitsY, y + offset))
+  }
+
+  function canGuide(e) {
+    return !reduced.matches && !document.fullscreenElement && !e.defaultPrevented &&
+      (window.visualViewport?.scale ?? 1) <= 1.01 &&
+      !e.target.closest?.('select, input, textarea, #menu, [contenteditable]')
+  }
+
+  // Um impulso da roda pode gerar dezenas de eventos, inclusive durante
+  // a inércia do trackpad. Agrupe-os para avançar só uma cena.
+  let wheelTime = -Infinity, wheelDirection = 0, wheelLocked = false
+  function step(pixels, keyboard = false) {
+    if (!pixels) return
+    const direction = Math.sign(pixels)
+    const now = performance.now()
+    const fresh = keyboard || now - wheelTime > 170 || direction !== wheelDirection
+    wheelTime = now
+    wheelDirection = direction
+    if (fresh) wheelLocked = false
+    if (wheelLocked) return
+    const y = driving ? position : scrollY
+    if (!guided(y, direction)) return glide(pixels * .92)
+    wheelLocked = true
+    goScene(y > range + 1 ? lastScene + Number(direction > 0) : nearestStop(y) + direction)
+  }
+
+  window.addEventListener('wheel', e => {
+    if (!e.cancelable || !canGuide(e) || e.ctrlKey || e.metaKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return
+    e.preventDefault()
+    step(e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? height : 1))
+  }, {passive:false})
+
+  window.addEventListener('touchstart', e => {
+    touch = null
+    if (e.touches.length !== 1 || !canGuide(e)) return
+    if (flowing) release()
+    const {clientX:x, clientY:y} = e.touches[0]
+    touch = {x, y, start:y, origin:scrollY, time:e.timeStamp, vertical:false, velocity:0}
+  }, {passive:true})
+
+  window.addEventListener('touchmove', e => {
+    if (!touch) return
+    if (e.touches.length !== 1 || !e.cancelable || !canGuide(e)) {
+      finishDrag()
+      return
+    }
+    const {clientX:x, clientY:y} = e.touches[0]
+    const dy = touch.y - y
+    if (!touch.vertical) {
+      if (Math.hypot(dy, x - touch.x) < 3) return
+      if (Math.abs(dy) < Math.abs(x - touch.x)) {
+        touch = null
+        return
       }
-      if (dom.html) {
-        dom.html.classList.remove("js-motion-ready");
-        dom.html.classList.add("is-hero-entered");
-      }
-      revealAllStatic();
-    } catch (e) {}
-  }
-
-  /* ------------------------------------------------------------
-     10. INICIALIZAÇÃO E LISTENERS DE RECÁLCULO
-     ------------------------------------------------------------ */
-  function handleMotionPreferenceChange(mq) {
-    metrics.reducedMotion = Boolean(mq && mq.matches);
-    if (dom.html) {
-      dom.html.classList.toggle("is-reduced-motion", metrics.reducedMotion);
+      touch.vertical = true
+      touch.origin = scrollY
+      touch.index = nearestStop(touch.origin)
+      touch.free = !guided(touch.origin, dy)
+      release()
     }
-    measureLayout();
-    setupRevealObservers();
-    if (metrics.reducedMotion) {
-      revealAllStatic();
-    } else {
-      updateOnScroll();
+    e.preventDefault()
+    const elapsed = Math.max(8, e.timeStamp - touch.time)
+    touch.velocity = .42 * touch.velocity + .58 * dy / elapsed
+    touch.y = y
+    touch.time = e.timeStamp
+    if (touch.free) return glide(dy * .95)
+    const target = touch.origin + touch.start - y
+    const lo = stopY(touch.index - 1)
+    const hi = stopY(touch.index + 1)
+    scrollToPosition(Math.min(hi, Math.max(lo, target)))
+  }, {passive:false})
+
+  function finishDrag(e) {
+    const drag = touch
+    touch = null
+    if (!drag?.vertical) return
+    const velocity = e && e.timeStamp - drag.time < 90 ? drag.velocity : 0
+    if (drag.free) {
+      // Inércia curta, proporcional à velocidade no instante em que o dedo sai.
+      const carry = height * .34 * Math.tanh(velocity * 235 / (height * .34))
+      if (Math.abs(carry) > 1) glide(carry, true)
+      return
     }
+    const dy = drag.start - drag.y
+    const commit = Math.abs(dy) >= Math.min(42, height * .05) || Math.abs(velocity) > .3
+    goScene(drag.index + (commit ? Math.sign(dy) : 0))
   }
+  window.addEventListener('touchend', finishDrag, {passive:true})
+  window.addEventListener('touchcancel', () => finishDrag(), {passive:true})
 
-  function ensureImagesLoaded() {
-    var imgs = document.querySelectorAll("img");
-    for (var i = 0; i < imgs.length; i++) {
-      (function (img) {
-        var retried = false;
-        function reloadIfFailed() {
-          if (retried) return;
-          var src = img.getAttribute("src");
-          if (!src) return;
-          retried = true;
-          setTimeout(function () {
-            var sep = src.indexOf("?") === -1 ? "?" : "&";
-            img.src = src + sep + "r=1";
-          }, 150);
-        }
-        img.addEventListener("error", reloadIfFailed);
-        if (img.complete && img.naturalWidth === 0) {
-          reloadIfFailed();
-        }
-      })(imgs[i]);
+  window.addEventListener('keydown', e => {
+    if (!canGuide(e) || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('button, summary, a, video')) return
+    const amount = {ArrowDown:56, ArrowUp:-56, PageDown:height, PageUp:-height, ' ':e.shiftKey ? -height : height}[e.key]
+    if (!amount) return
+    e.preventDefault()
+    if (!e.repeat || scrollY > benefitsY) step(amount, true)
+  })
+
+  next.addEventListener('click', event => {
+    event.preventDefault()
+    const scene = Math.round(sceneAt(scrollY))
+    goScene(scene + 1)
+  })
+
+  function showMenu(open) {
+    menu.hidden = !open
+    menuKey.setAttribute('aria-expanded', String(open))
+  }
+  menuKey.addEventListener('click', () => showMenu(menu.hidden))
+  document.addEventListener('click', e => {
+    if (!menu.hidden && !menuKey.contains(e.target)) showMenu(false)
+  })
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      showMenu(false)
+      menuKey.focus({preventScroll: true})
     }
-  }
+  })
+  header.addEventListener('focusout', event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) showMenu(false)
+  })
 
-  function init() {
-    try {
-      queryElements();
-      refreshStepTranslations();
-      ensureImagesLoaded();
-
-      var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-      metrics.reducedMotion = Boolean(mq && mq.matches);
-
-      dom.html.classList.add("js-motion-ready");
-      dom.html.classList.toggle("is-reduced-motion", metrics.reducedMotion);
-
-      /* Dispara entrada curta do hero no próximo frame */
-      window.requestAnimationFrame(function () {
-        dom.html.classList.add("is-hero-entered");
-      });
-
-      measureLayout();
-      setupRevealObservers();
-
-      if (metrics.reducedMotion) {
-        revealAllStatic();
-      } else {
-        updateOnScroll();
-      }
-
-      /* Listeners passivos de scroll e resize */
-      window.addEventListener("scroll", requestTick, { passive: true });
-      window.addEventListener(
-        "resize",
-        function () {
-          measureLayout();
-          requestTick();
-        },
-        { passive: true }
-      );
-
-      /* Recalcula após carregamento completo de imagens/mídia e fontes */
-      window.addEventListener("load", function () {
-        measureLayout();
-        requestTick();
-      });
-
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(function () {
-          measureLayout();
-          requestTick();
-        });
-      }
-
-      /* Recalcula ao trocar qualquer um dos 14 idiomas */
-      window.addEventListener("cut:i18n-applied", function () {
-        refreshStepTranslations();
-        measureLayout();
-        if (metrics.reducedMotion) {
-          revealAllStatic();
-        } else {
-          updateOnScroll();
-        }
-      });
-
-      /* Recalcula ao abrir ou fechar perguntas do FAQ */
-      for (var f = 0; f < dom.faqDetails.length; f++) {
-        dom.faqDetails[f].addEventListener("toggle", function () {
-          measureLayout();
-          requestTick();
-        });
-      }
-
-      /* Responde à mudança de prefers-reduced-motion durante a visita */
-      if (mq) {
-        if (typeof mq.addEventListener === "function") {
-          mq.addEventListener("change", handleMotionPreferenceChange);
-        } else if (typeof mq.addListener === "function") {
-          mq.addListener(handleMotionPreferenceChange);
-        }
-      }
-    } catch (err) {
-      fallbackToStatic();
+  // O vídeo de demonstração só toca após uma ação explícita.
+  function showDemo(event) {
+    if (demo.hidden) return
+    event.preventDefault()
+    showMenu(false)
+    release()
+    if (event.currentTarget === resultLink) {
+      demo.scrollIntoView({block:'center', behavior:'instant'})
     }
+    window.CUT_I18N.loadDemo()
+    watch.hidden = true
+    sample.hidden = false
+    sample.focus({preventScroll:true})
+    sample.play().catch(() => { /* O player nativo também permite iniciar manualmente. */ })
+  }
+  watch.addEventListener('click', showDemo)
+  resultLink.addEventListener('click', showDemo)
+  sample.addEventListener('ended', () => {
+    sample.hidden = true
+    watch.hidden = false
+  })
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !sample.paused) sample.pause()
+    }).observe(demo)
+  }
+  new MutationObserver(() => { resultLink.hidden = demo.hidden })
+    .observe(demo, {attributes:true, attributeFilter:['hidden']})
+  window.addEventListener('pagehide', () => sample.pause())
+
+  // Permite rolar a simulação local também pelas bordas da moldura.
+  if (location.protocol === 'file:' && parent !== window) {
+    window.addEventListener('message', event => {
+      if (event.source !== parent || !Number.isFinite(event.data?.drift)) return
+      step(event.data.drift)
+    })
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
+  if ('IntersectionObserver' in window && !reduced.matches) {
+    const show = new IntersectionObserver(records => {
+      for (const record of records) {
+        if (!record.isIntersecting) continue
+        record.target.classList.remove('waiting')
+        show.unobserve(record.target)
+      }
+    }, {rootMargin:'0px 0px -5% 0px'})
+    $$('.reveal').forEach(block => { block.classList.add('waiting'); show.observe(block) })
   }
-})();
+
+  root.classList.add('enhanced')
+  window.addEventListener('cut:i18n-applied', translate)
+  window.addEventListener('scroll', onScroll, {passive:true})
+  window.addEventListener('pageshow', measure)
+  window.addEventListener('resize', fit, {passive:true})
+  reduced.addEventListener('change', () => { release(); enableFilm(); measure() })
+  if ('ResizeObserver' in window) {
+    const resize = new ResizeObserver(() => { if (labels) measure() })
+    resize.observe($('.information'))
+    resize.observe(footer)
+    resize.observe(story)
+  }
+  enableFilm()
+})()

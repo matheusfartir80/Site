@@ -131,9 +131,10 @@ section,.bands,footer{position:relative;z-index:1}
 .ready .big .ch{transform:none}
 
 .photo-wrap{position:absolute;left:50%;top:34%;z-index:2;transform:translateX(-48%)}
-.barbeiro{height:80vh;width:auto;max-width:none;opacity:0;transform:translateY(70px) scale(1.04);filter:blur(14px) brightness(.97) contrast(1.03);transition:opacity 1.4s var(--ease) .65s,transform 1.6s var(--ease) .65s,filter 1.4s var(--ease) .65s;
+.barbeiro[src^="fotos/barbeiro-natural.webp"]{--saturacao:.62}
+.barbeiro{height:80vh;width:auto;max-width:none;opacity:0;transform:translateY(70px) scale(1.04);filter:blur(14px) brightness(.97) contrast(1.03) saturate(var(--saturacao,1));transition:opacity 1.4s var(--ease) .65s,transform 1.6s var(--ease) .65s,filter 1.4s var(--ease) .65s;
   -webkit-mask-image:linear-gradient(to bottom,#000 58%,rgba(0,0,0,.72) 72%,transparent 86%);mask-image:linear-gradient(to bottom,#000 58%,rgba(0,0,0,.72) 72%,transparent 86%)}
-.ready .barbeiro{opacity:1;transform:none;filter:brightness(.97) contrast(1.03)}
+.ready .barbeiro{opacity:1;transform:none;filter:brightness(.97) contrast(1.03) saturate(var(--saturacao,1))}
 
 .brush{position:absolute;left:calc(var(--pad) + 1.5%);top:42%;z-index:3;font-family:var(--f-brush);color:var(--red);line-height:.86;font-size:clamp(34px,5vw,100px);transform:rotate(-9deg);transform-origin:left center;pointer-events:none;text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .brush .line{display:block;white-space:nowrap;clip-path:inset(-30% 100% -30% -5%);transition:clip-path .75s cubic-bezier(.7,0,.3,1)}
@@ -383,9 +384,16 @@ footer{position:relative;overflow:hidden;padding:0 var(--pad) 28px;background:tr
 /* =====================================================================
    CELULAR E TABLET
    ===================================================================== */
+@media (min-width:861px){
+  .photo-wrap{
+    --laterais:linear-gradient(to right,transparent 4%,#000 15%,#000 83%,transparent 94%);
+    -webkit-mask-image:var(--laterais);mask-image:var(--laterais);
+  }
+}
 @media (max-width:1100px){
   .hero-left{width:min(280px,28vw)}
   .hero-right{width:min(280px,27vw)}
+  .photo-wrap{--laterais:linear-gradient(to right,transparent 10%,#000 25%,#000 71%,transparent 86%)}
 }
 @media (max-width:860px){
   .hero{height:auto;min-height:0;display:flex;flex-direction:column;padding-bottom:60px}
@@ -464,7 +472,7 @@ footer{position:relative;overflow:hidden;padding:0 var(--pad) 28px;background:tr
     if (e && e.filename && e.filename.indexOf('textos.js') > -1) window.__erroLinha = e.lineno || '?';
   }, true);
 </script>
-<script src="textos.js"></script>
+<script src="textos.js?v=4"></script>
 
 <!-- LOADER -->
 <div class="loader" aria-hidden="true">
@@ -504,7 +512,7 @@ footer{position:relative;overflow:hidden;padding:0 var(--pad) 28px;background:tr
 
   <div class="stage">
     <div class="big-wrap"><h1 class="big" id="big" aria-label="Fartir">FARTIR</h1></div>
-    <div class="photo-wrap"><img class="barbeiro" id="foto-principal" src="fotos/barbeiro.png" alt="Barbeiro da Fartir"></div>
+    <div class="photo-wrap"><img class="barbeiro" id="foto-principal" src="fotos/barbeiro-natural.webp?v=3" alt="Barbeiro da Fartir"></div>
     <div class="brush" id="brush" aria-label="Laboratório de cortes">
       <span class="line">Laboratório</span><span class="line">de cortes</span>
       <svg viewBox="0 0 500 110" preserveAspectRatio="none" aria-hidden="true">
@@ -1003,8 +1011,8 @@ footer{position:relative;overflow:hidden;padding:0 var(--pad) 28px;background:tr
       else if (el.src.indexOf('fotos/') > -1) el.src = el.src.replace('fotos/', '');
     });
   }
-  var fp = val('FOTO_PRINCIPAL', 'fotos/barbeiro.png');
   var mainImg = $('#foto-principal');
+  var fp = val('FOTO_PRINCIPAL', mainImg.getAttribute('src'));
   fixImg(mainImg);
   mainImg.src = fp + (fp.indexOf('?') === -1 ? '?v=3' : '');
   var cortes = [1, 2, 3].map(function (i) {
@@ -1091,7 +1099,7 @@ footer{position:relative;overflow:hidden;padding:0 var(--pad) 28px;background:tr
 
     if (isMobile()) {
       hero.style.minHeight = '';
-      pw.style.top = ''; img.style.height = '';
+      pw.style.top = ''; pw.style.transform = ''; img.style.height = '';
       pw.style.marginTop = Math.round(-bh * 0.42) + 'px';
       brushEl.style.top = Math.round(bt + bh * 0.5) + 'px';
       return;

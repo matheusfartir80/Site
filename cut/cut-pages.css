@@ -1,0 +1,31 @@
+/* As páginas de apoio usam a mesma paleta e somente recursos locais. */
+:root {
+  color-scheme: dark;
+  --red: #ff352c;
+  --ink-strong: #ffecd5;
+  --ink: #f6e9d8;
+}
+body .ambient-bg {
+  background: radial-gradient(ellipse 50% 55% at 77% 20%, #42100e88, transparent), #090809;
+}
+body .ambient-bg::before {
+  content: '';
+  position: absolute;
+  inset: -40% -30%;
+  background: radial-gradient(ellipse 60% 30%, transparent 86%, #fe382209 92%, #ff46255c 96%, #fb321118 97%, transparent);
+  transform: rotate(-28deg);
+}
+body .sub-main { overflow-wrap: anywhere; }
+body .mb-logo { max-width: min(30vw, 146px); }
+body .lang-select option { color: white; background: #100d0e; }
+body .buy-hero .buy-watermark { font-size: clamp(34px, 9vw, 90px); }
+body .hero-title { text-wrap: balance; }
+body .support-card .btn-ghost { white-space: normal !important; }
+body .legal-tabs { flex-wrap: wrap; }
+body .mb-brand { min-width: 0; }
+body .mb-back { white-space: normal; }
+body .legal-tab, .btn-primary, .btn-ghost { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::after, *::before { animation: none !important; transition: none !important; }
+}

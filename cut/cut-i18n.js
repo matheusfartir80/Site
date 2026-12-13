@@ -99,8 +99,6 @@
 
   var STRINGS = {
     "pt-BR": {
-      btn_interest: "Saber do lançamento",
-      interest_message: "Olá! Quero saber sobre o lançamento do Fartir Cut para Android.",
       demo_kicker: "Resultado de corte",
       demo_title: "Corte real montado em sequência",
       demo_sub: "Gravação vertical de barbearia reunindo as etapas do corte até a finalização.",
@@ -129,11 +127,8 @@
       nav_privacy: "Privacidade",
 
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "Em breve",
-      btn_trial_ready: "Baixar na Google Play",
-      btn_download_soon: "Em breve na Google Play",
+      btn_trial_ready: "Baixar no Google Play",
       btn_buy_available: "Comprar pela Google Play ({price})",
-      btn_buy_unavailable: "Disponível em breve na Google Play",
       btn_view_license: "Ver detalhes da licença",
 
       hero_badge: "Melhores momentos",
@@ -176,20 +171,18 @@
 
       plan_trial_kicker: "Google Play",
       plan_trial_title: "Teste gratuito de {days} dias",
-      plan_trial_desc: "Experimente no seu celular antes de optar pela compra.",
-      plan_trial_status_soon: "Status atual: em preparação para publicação na Google Play.",
+      plan_trial_desc: "Experimente no seu celular antes de decidir.",
       plan_trial_status_ready: "Status atual: disponível para download na Google Play.",
 
       plan_buy_kicker: "Licença permanente",
       plan_buy_title: "Pagamento único de {price}",
       plan_buy_desc: "Sem mensalidade, válida para até {devices} aparelhos vinculados ao mesmo e-mail.",
-      plan_buy_status_soon: "Status atual: compra liberada pela Google Play após a publicação.",
       plan_buy_status_ready: "Status atual: compra disponível diretamente pela Google Play.",
 
       support_card_title: "Suporte",
       support_card_desc: "Dúvidas sobre compatibilidade ou licença? Fale abaixo.",
       support_email_ready: "Suporte por e-mail: {email}",
-      support_whatsapp_btn: "Falar pelo WhatsApp ({phone})",
+      support_whatsapp_btn: "Contato",
 
       faq_1_q: "O que significa salvar sem compressão?",
       faq_1_a: "Quando os trechos têm resolução, orientação e perfil técnico compatíveis e não recebem filtros nem transições, o aplicativo copia diretamente os pacotes originais de vídeo sem comprimir a imagem.",
@@ -214,7 +207,6 @@
       buy_feat_2_desc: "Use no seu celular principal e em mais um aparelho seu.",
       buy_feat_3_title: "Compra pela Google Play",
       buy_feat_3_desc: "A licença permanente é liberada pela própria Google Play na sua conta Google.",
-      buy_notice_pending: "A compra da licença permanente será liberada diretamente na Google Play após a publicação do aplicativo.",
       buy_help_title: "Dúvidas antes de comprar",
       buy_help_desc: "Se tiver perguntas sobre compatibilidade ou ativação, fale com o suporte abaixo.",
 
@@ -229,7 +221,7 @@
       privacy_li2: "Um identificador técnico do aparelho gerado para controlar o limite de {devices} dispositivos.",
       privacy_li3: "O estado da licença (período de teste ou licença permanente confirmada).",
       privacy_h3: "3. Processamento de pagamento",
-      privacy_p3: "Quando disponível, o pagamento único de {price} será processado diretamente pela Google Play. Este site e o aplicativo não armazenam dados de cartão de crédito.",
+      privacy_p3: "O pagamento único de {price} é processado diretamente pela Google Play. Este site e o aplicativo não armazenam dados de cartão de crédito.",
       privacy_h4: "4. Seus direitos e exclusão de dados",
       privacy_p4: "Você pode solicitar informações sobre o vínculo do seu e-mail ou pedir a exclusão dos registros de ativação pelos canais de suporte.",
       privacy_h5: "5. Contato de suporte e privacidade",
@@ -240,7 +232,7 @@
       terms_h1: "1. Finalidade do aplicativo",
       terms_p1: "O Fartir Cut é um aplicativo criado para selecionar momentos de gravações de corte de cabelo, permitir ajustes na linha do tempo, editar e salvar vídeos no dispositivo.",
       terms_h2: "2. Período de teste gratuito",
-      terms_p2: "Quando publicado na Google Play, o aplicativo oferecerá um período inicial gratuito de {days} dias (168 horas corridas a partir da ativação) para avaliação no seu aparelho antes de qualquer pagamento. Durante o teste, reiniciar o celular exige breve conexão para conferir o relógio da avaliação.",
+      terms_p2: "O aplicativo oferece um período inicial gratuito de {days} dias (168 horas corridas a partir da ativação) para avaliação no seu aparelho antes de qualquer pagamento. Durante o teste, reiniciar o celular exige breve conexão para conferir o relógio da avaliação.",
       terms_h3: "3. Licença permanente e limites de uso",
       terms_li1: "A licença permanente será concedida mediante pagamento único de {price}, sem assinatura mensal recorrente.",
       terms_li2: "Cada licença é pessoal, vinculada à sua conta e válida para uso em até {devices} aparelhos ativos simultaneamente, com transferência para outro aparelho e sem alternar contas diferentes na mesma instalação.",
@@ -263,8 +255,6 @@
     },
 
     "en": {
-      btn_interest: "Ask about the launch",
-      interest_message: "Hi! I'd like to know about the Fartir Cut launch for Android.",
       demo_kicker: "Haircut result",
       demo_title: "Real haircut assembled in sequence",
       demo_sub: "Vertical barbershop recording bringing together the stages of the haircut to the final finish.",
@@ -293,11 +283,8 @@
       nav_privacy: "Privacy",
 
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "Coming soon",
       btn_trial_ready: "Get it on Google Play",
-      btn_download_soon: "Coming soon on Google Play",
       btn_buy_available: "Buy on Google Play ({price})",
-      btn_buy_unavailable: "Coming soon on Google Play",
       btn_view_license: "View license details",
 
       hero_badge: "Best moments",
@@ -341,19 +328,17 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "{days}-day free trial",
       plan_trial_desc: "Test on your phone before deciding to purchase.",
-      plan_trial_status_soon: "Current status: preparing for release on Google Play.",
       plan_trial_status_ready: "Current status: ready to download on Google Play.",
 
       plan_buy_kicker: "Permanent license",
       plan_buy_title: "One-time payment of {price}",
       plan_buy_desc: "No monthly fee, valid on up to {devices} devices linked to the same email.",
-      plan_buy_status_soon: "Current status: purchase opens on Google Play once published.",
       plan_buy_status_ready: "Current status: purchase available directly on Google Play.",
 
       support_card_title: "Support",
       support_card_desc: "Questions about compatibility or licensing? Reach out below.",
       support_email_ready: "Email support: {email}",
-      support_whatsapp_btn: "Chat on WhatsApp ({phone})",
+      support_whatsapp_btn: "Contact",
 
       faq_1_q: "What does saving without compression mean?",
       faq_1_a: "When clips match in resolution, orientation, and technical profile without filters or transitions, the app copies original video packets directly without compressing the image.",
@@ -378,7 +363,6 @@
       buy_feat_2_desc: "Use it on your main phone and one additional device.",
       buy_feat_3_title: "Google Play purchase",
       buy_feat_3_desc: "Your permanent license is managed via Google Play and linked to your Google account.",
-      buy_notice_pending: "Permanent license purchase opens directly on Google Play once the app is published.",
       buy_help_title: "Questions before buying",
       buy_help_desc: "If you need clarification about compatibility or activation, check support below.",
 
@@ -393,7 +377,7 @@
       privacy_li2: "A technical device identifier generated to enforce the {devices}-device limit.",
       privacy_li3: "License state (active trial period or confirmed permanent license).",
       privacy_h3: "3. Payment handling",
-      privacy_p3: "When available, the one-time payment of {price} is processed directly by Google Play. Neither this website nor the app stores credit card details.",
+      privacy_p3: "The one-time payment of {price} is processed directly by Google Play. Neither this website nor the app stores credit card details.",
       privacy_h4: "4. Your rights and data deletion",
       privacy_p4: "You can request details about your linked email address or request deletion of activation records through support.",
       privacy_h5: "5. Support and privacy contact",
@@ -404,7 +388,7 @@
       terms_h1: "1. Purpose of the app",
       terms_p1: "Fartir Cut is a mobile app designed to select moments from haircut recordings, allow timeline adjustments, edit, and save videos on your phone.",
       terms_h2: "2. Free trial period",
-      terms_p2: "Once released on Google Play, the app will provide an initial {days}-day free trial (168 consecutive hours from activation) on your phone before paying. During the trial, rebooting your phone requires a brief internet check to verify the trial clock.",
+      terms_p2: "The app provides an initial {days}-day free trial (168 consecutive hours from activation) on your phone before paying. During the trial, rebooting your phone requires a brief internet check to verify the trial clock.",
       terms_h3: "3. Permanent license and usage limits",
       terms_li1: "A permanent license is granted for a one-time payment of {price}, with no recurring monthly charge.",
       terms_li2: "Each license is personal, linked to your account, and valid on up to {devices} active devices simultaneously, with transfer support to a replacement device (account switching on the same installation is not supported).",
@@ -426,8 +410,6 @@
       refunds_p4: "Contact support below using the same email address entered at checkout and include your order receipt."
     },
     "es": {
-      btn_interest: "Consultar el lanzamiento",
-      interest_message: "¡Hola! Quiero saber sobre el lanzamiento de Fartir Cut para Android.",
       demo_kicker: "Resultado del corte",
       demo_title: "Corte real montado en secuencia",
       demo_sub: "Grabación vertical de barbería que reúne las etapas del corte hasta el acabado final.",
@@ -453,11 +435,8 @@
       nav_terms: "Términos",
       nav_privacy: "Privacidad",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "Próximamente",
       btn_trial_ready: "Descargar en Google Play",
-      btn_download_soon: "Próximamente en Google Play",
       btn_buy_available: "Comprar en Google Play ({price})",
-      btn_buy_unavailable: "Próximamente en Google Play",
       btn_view_license: "Ver detalles de la licencia",
       hero_badge: "Mejores momentos",
       hero_title_marked: "Grabas por [1 hora] y resuelves en [1 minuto]",
@@ -494,17 +473,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "{days} días de prueba gratis",
       plan_trial_desc: "Pruébalo en tu móvil antes de decidir la compra.",
-      plan_trial_status_soon: "Estado actual: preparándose para publicación en Google Play.",
       plan_trial_status_ready: "Estado actual: disponible para descargar en Google Play.",
       plan_buy_kicker: "Licencia permanente",
       plan_buy_title: "Pago único de {price}",
       plan_buy_desc: "Sin cuota mensual, válida para hasta {devices} dispositivos vinculados al mismo correo.",
-      plan_buy_status_soon: "Estado actual: la compra se habilitará en Google Play tras la publicación.",
       plan_buy_status_ready: "Estado actual: compra disponible directamente en Google Play.",
       support_card_title: "Soporte",
       support_card_desc: "¿Dudas sobre compatibilidad o activación? Contáctanos abajo.",
       support_email_ready: "Soporte por correo: {email}",
-      support_whatsapp_btn: "Hablar por WhatsApp ({phone})",
+      support_whatsapp_btn: "Contacto",
       faq_1_q: "¿Qué significa guardar sin compresión?",
       faq_1_a: "Cuando los clips coinciden en resolución, orientación y perfil técnico sin filtros ni transiciones, la app copia los paquetes de video originales sin recomprimir la imagen.",
       faq_2_q: "¿Agregar música comprime el video?",
@@ -526,7 +503,6 @@
       buy_feat_2_desc: "Úsalo en tu teléfono principal y en otro dispositivo tuyo.",
       buy_feat_3_title: "Compra por Google Play",
       buy_feat_3_desc: "La licencia permanente se gestiona en Google Play vinculada a tu cuenta de Google.",
-      buy_notice_pending: "La compra de la licencia permanente se habilitará directamente en Google Play tras publicar la app.",
       buy_help_title: "Dudas antes de comprar",
       buy_help_desc: "Si tienes preguntas sobre compatibilidad o activación, habla con soporte abajo.",
       privacy_tag: "Privacidad",
@@ -540,7 +516,7 @@
       privacy_li2: "Un identificador técnico del dispositivo para controlar el límite de {devices} dispositivos.",
       privacy_li3: "El estado de la licencia (prueba activa o licencia permanente confirmada).",
       privacy_h3: "3. Procesamiento de pago",
-      privacy_p3: "Cuando esté disponible, el pago único de {price} será procesado directamente por Google Play. Este sitio y la app no guardan datos de tarjeta.",
+      privacy_p3: "El pago único de {price} se procesa directamente por Google Play. Este sitio y la app no guardan datos de tarjeta.",
       privacy_h4: "4. Tus derechos y eliminación",
       privacy_p4: "Puedes solicitar información sobre tu correo vinculado o pedir la eliminación de los registros de activación mediante soporte.",
       privacy_h5: "5. Contacto de soporte y privacidad",
@@ -550,7 +526,7 @@
       terms_h1: "1. Finalidad de la aplicación",
       terms_p1: "Fartir Cut es una aplicación diseñada para seleccionar momentos de grabaciones de corte, ajustar la línea de tiempo, editar y guardar videos en el dispositivo.",
       terms_h2: "2. Período de prueba gratuita",
-      terms_p2: "Al publicarse en Google Play, la app ofrecerá {days} días de prueba gratuita inicial para evaluarla antes de pagar.",
+      terms_p2: "La app ofrece {days} días de prueba gratuita inicial para evaluarla antes de pagar.",
       terms_h3: "3. Licencia permanente y límites",
       terms_li1: "La licencia permanente se otorga por pago único de {price}, sin cargos mensuales.",
       terms_li2: "Cada licencia es personal y válida para hasta {devices} dispositivos del mismo titular.",
@@ -571,8 +547,6 @@
       refunds_p4: "Contacta con soporte abajo usando el mismo correo de la compra e incluyendo tu comprobante."
     },
     "fr": {
-      btn_interest: "En savoir plus sur le lancement",
-      interest_message: "Bonjour ! Je souhaite en savoir plus sur le lancement de Fartir Cut pour Android.",
       demo_kicker: "Résultat de coupe",
       demo_title: "Coupe réelle montée en séquence",
       demo_sub: "Enregistrement vertical en salon rassemblant les étapes de la coupe jusqu'à la finition.",
@@ -598,11 +572,8 @@
       nav_terms: "Conditions",
       nav_privacy: "Confidentialité",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "Bientôt",
       btn_trial_ready: "Télécharger sur Google Play",
-      btn_download_soon: "Bientôt sur Google Play",
       btn_buy_available: "Acheter sur Google Play ({price})",
-      btn_buy_unavailable: "Bientôt sur Google Play",
       btn_view_license: "Voir les détails de la licence",
       hero_badge: "Meilleurs moments",
       hero_title_marked: "Filmez [1 heure], terminez en [1 minute]",
@@ -639,17 +610,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "Essai gratuit de {days} jours",
       plan_trial_desc: "Testez sur votre téléphone avant de décider d'acheter.",
-      plan_trial_status_soon: "Statut actuel : en préparation pour Google Play.",
       plan_trial_status_ready: "Statut actuel : disponible sur Google Play.",
       plan_buy_kicker: "Licence permanente",
       plan_buy_title: "Paiement unique de {price}",
       plan_buy_desc: "Sans mensualité, valable jusqu'à {devices} appareils liés au même e-mail.",
-      plan_buy_status_soon: "Statut actuel : achat ouvert sur Google Play dès la publication.",
       plan_buy_status_ready: "Statut actuel : achat disponible directement sur Google Play.",
       support_card_title: "Support",
       support_card_desc: "Des questions sur la compatibilité ou l'activation ? Contactez-nous ci-dessous.",
       support_email_ready: "Support par e-mail : {email}",
-      support_whatsapp_btn: "Discuter sur WhatsApp ({phone})",
+      support_whatsapp_btn: "Contact",
       faq_1_q: "Que signifie enregistrer sans compression ?",
       faq_1_a: "Lorsque les clips ont la même résolution, orientation et profil technique sans filtres ni transitions, l'app copie directement les paquets vidéo d'origine.",
       faq_2_q: "Ajouter de la musique compresse-t-il la vidéo ?",
@@ -671,7 +640,6 @@
       buy_feat_2_desc: "Utilisez-la sur votre téléphone principal et un second appareil.",
       buy_feat_3_title: "Achat via Google Play",
       buy_feat_3_desc: "La licence permanente est gérée par Google Play sur votre compte Google.",
-      buy_notice_pending: "L'achat de la licence permanente ouvrira directement sur Google Play après publication.",
       buy_help_title: "Questions avant d'acheter",
       buy_help_desc: "Pour toute question sur la compatibilité ou l'activation, contactez le support ci-dessous.",
       privacy_tag: "Confidentialité",
@@ -685,7 +653,7 @@
       privacy_li2: "Un identifiant technique d'appareil pour respecter la limite de {devices} appareils.",
       privacy_li3: "L'état de la licence (essai actif ou licence permanente confirmée).",
       privacy_h3: "3. Traitement des paiements",
-      privacy_p3: "Lorsqu'il est actif, le paiement unique de {price} est traité directement par Google Play. Ni ce site ni l'app ne stockent vos données bancaires.",
+      privacy_p3: "Le paiement unique de {price} est traité directement par Google Play. Ni ce site ni l'app ne stockent vos données bancaires.",
       privacy_h4: "4. Vos droits et suppression",
       privacy_p4: "Vous pouvez demander des informations sur votre e-mail lié ou la suppression des données d'activation via le support.",
       privacy_h5: "5. Contact support et confidentialité",
@@ -695,7 +663,7 @@
       terms_h1: "1. Objet de l'application",
       terms_p1: "Fartir Cut est une application mobile conçue pour sélectionner des moments de coupes, ajuster la timeline, monter et enregistrer des vidéos.",
       terms_h2: "2. Période d'essai gratuit",
-      terms_p2: "Dès sa sortie sur Google Play, l'app offrira {days} jours d'essai gratuit pour tester avant de payer.",
+      terms_p2: "L'application offre {days} jours d'essai gratuit pour tester avant de payer.",
       terms_h3: "3. Licence permanente et limites",
       terms_li1: "La licence permanente est accordée contre un paiement unique de {price}, sans frais mensuels.",
       terms_li2: "Chaque licence est personnelle et valable sur {devices} appareils maximum du titulaire.",
@@ -716,8 +684,6 @@
       refunds_p4: "Contactez le support ci-dessous avec le même e-mail que lors de l'achat et votre reçu de commande."
     },
     "de": {
-      btn_interest: "Zum Start nachfragen",
-      interest_message: "Hallo! Ich möchte mehr über den Start von Fartir Cut für Android erfahren.",
       demo_kicker: "Schnitt-Ergebnis",
       demo_title: "Echter Haarschnitt als Sequenz",
       demo_sub: "Vertikale Barbershop-Aufnahme mit den Etappen des Haarschnitts bis zum fertigen Look.",
@@ -743,11 +709,8 @@
       nav_terms: "AGB",
       nav_privacy: "Datenschutz",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "Bald da",
       btn_trial_ready: "Bei Google Play laden",
-      btn_download_soon: "Bald bei Google Play",
       btn_buy_available: "Bei Google Play kaufen ({price})",
-      btn_buy_unavailable: "Bald bei Google Play",
       btn_view_license: "Lizenzdetails ansehen",
       hero_badge: "Beste Momente",
       hero_title_marked: "[1 Stunde] filmen, in [1 Minute] fertig",
@@ -784,17 +747,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "{days} Tage kostenlos testen",
       plan_trial_desc: "Teste die App auf deinem Handy vor dem Kauf.",
-      plan_trial_status_soon: "Status: Veröffentlichung bei Google Play in Vorbereitung.",
       plan_trial_status_ready: "Status: zum Download bei Google Play bereit.",
       plan_buy_kicker: "Dauerhafte Lizenz",
       plan_buy_title: "Einmalzahlung von {price}",
       plan_buy_desc: "Keine Monatsgebühr, gültig für bis zu {devices} Geräte mit derselben E-Mail.",
-      plan_buy_status_soon: "Status: Kauf öffnet bei Google Play nach Veröffentlichung.",
       plan_buy_status_ready: "Status: Kauf direkt über Google Play verfügbar.",
       support_card_title: "Support",
       support_card_desc: "Fragen zu Kompatibilität oder Lizenz? Melde dich unten.",
       support_email_ready: "E-Mail-Support: {email}",
-      support_whatsapp_btn: "Per WhatsApp schreiben ({phone})",
+      support_whatsapp_btn: "Kontakt",
       faq_1_q: "Was bedeutet Speichern ohne Kompression?",
       faq_1_a: "Wenn Clips in Auflösung, Ausrichtung und Profil ohne Filter oder Übergänge übereinstimmen, kopiert die App die Original-Videodaten direkt.",
       faq_2_q: "Komprimiert Musik das Videobild?",
@@ -816,7 +777,6 @@
       buy_feat_2_desc: "Nutze sie auf deinem Hauptgerät und einem weiteren Gerät.",
       buy_feat_3_title: "Kauf über Google Play",
       buy_feat_3_desc: "Die dauerhafte Lizenz wird direkt über Google Play mit deinem Google-Konto verknüpft.",
-      buy_notice_pending: "Der Kauf der dauerhaften Lizenz wird nach dem Start direkt auf Google Play freigeschaltet.",
       buy_help_title: "Fragen vor dem Kauf",
       buy_help_desc: "Bei Fragen zu Kompatibilität oder Aktivierung hilft dir der Support unten.",
       privacy_tag: "Datenschutz",
@@ -830,7 +790,7 @@
       privacy_li2: "Eine technische Geräte-ID zur Einhaltung des {devices}-Geräte-Limits.",
       privacy_li3: "Den Lizenzstatus (Testphase oder bestätigte Dauerlizenz).",
       privacy_h3: "3. Zahlungsabwicklung",
-      privacy_p3: "Sofern aktiv, wird die Einmalzahlung von {price} direkt über Google Play abgewickelt. Weder Website noch App speichern Kreditkartendaten.",
+      privacy_p3: "Die Einmalzahlung von {price} wird direkt über Google Play abgewickelt. Weder Website noch App speichern Kreditkartendaten.",
       privacy_h4: "4. Deine Rechte und Löschung",
       privacy_p4: "Du kannst über den Support Auskunft über deine E-Mail-Verknüpfung oder deren Löschung verlangen.",
       privacy_h5: "5. Kontakt für Support & Datenschutz",
@@ -840,7 +800,7 @@
       terms_h1: "1. Zweck der App",
       terms_p1: "Fartir Cut ist eine mobile App zum Auswählen von Schnittmomenten, Bearbeiten auf der Timeline und Speichern auf dem Gerät.",
       terms_h2: "2. Kostenlose Testphase",
-      terms_p2: "Nach Veröffentlichung auf Google Play bietet die App {days} Tage kostenlose Testzeit vor der Zahlung.",
+      terms_p2: "Die App bietet {days} Tage kostenlose Testzeit vor der Zahlung.",
       terms_h3: "3. Dauerlizenz und Grenzen",
       terms_li1: "Die dauerhafte Lizenz gilt gegen einmalige Zahlung von {price} ohne Abo.",
       terms_li2: "Jede Lizenz ist persönlich und auf bis zu {devices} Geräten des Inhabers gültig.",
@@ -861,8 +821,6 @@
       refunds_p4: "Kontaktiere den Support unten mit derselben Kauf-E-Mail und deinem Zahlungsbeleg."
     },
     "it": {
-      btn_interest: "Informazioni sul lancio",
-      interest_message: "Ciao! Vorrei informazioni sul lancio di Fartir Cut per Android.",
       demo_kicker: "Risultato del taglio",
       demo_title: "Taglio reale montato in sequenza",
       demo_sub: "Ripresa verticale in barberia che riunisce le fasi del taglio fino alla rifinitura finale.",
@@ -888,11 +846,8 @@
       nav_terms: "Termini",
       nav_privacy: "Privacy",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "In arrivo",
       btn_trial_ready: "Scarica su Google Play",
-      btn_download_soon: "Presto su Google Play",
       btn_buy_available: "Acquista su Google Play ({price})",
-      btn_buy_unavailable: "Presto su Google Play",
       btn_view_license: "Vedi dettagli licenza",
       hero_badge: "Momenti migliori",
       hero_title_marked: "Registri per [1 ora] e risolvi in [1 minuto]",
@@ -929,17 +884,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "Prova gratuita di {days} giorni",
       plan_trial_desc: "Provala sul tuo telefono prima di acquistare.",
-      plan_trial_status_soon: "Stato attuale: in preparazione per Google Play.",
       plan_trial_status_ready: "Stato attuale: disponibile su Google Play.",
       plan_buy_kicker: "Licenza permanente",
       plan_buy_title: "Pagamento unico di {price}",
       plan_buy_desc: "Nessun canone mensile, valida fino a {devices} dispositivi con la stessa email.",
-      plan_buy_status_soon: "Stato attuale: acquisto attivo su Google Play dopo la pubblicazione.",
       plan_buy_status_ready: "Stato attuale: acquisto disponibile direttamente su Google Play.",
       support_card_title: "Supporto",
       support_card_desc: "Domande su compatibilità o licenza? Scrivici qui sotto.",
       support_email_ready: "Supporto email: {email}",
-      support_whatsapp_btn: "Scrivi su WhatsApp ({phone})",
+      support_whatsapp_btn: "Contatti",
       faq_1_q: "Cosa significa salvare senza compressione?",
       faq_1_a: "Quando le clip hanno stessa risoluzione, orientamento e profilo tecnico senza filtri o transizioni, l'app copia direttamente i pacchetti video originali.",
       faq_2_q: "Aggiungere musica comprime il video?",
@@ -961,7 +914,6 @@
       buy_feat_2_desc: "Usala sul tuo telefono principale e su un altro dispositivo.",
       buy_feat_3_title: "Acquisto tramite Google Play",
       buy_feat_3_desc: "La licenza permanente è gestita su Google Play e collegata al tuo account Google.",
-      buy_notice_pending: "L'acquisto della licenza permanente verrà abilitato su Google Play dopo l'uscita dell'app.",
       buy_help_title: "Dubbi prima di acquistare",
       buy_help_desc: "Per domande su compatibilità o attivazione, contatta il supporto qui sotto.",
       privacy_tag: "Privacy",
@@ -975,7 +927,7 @@
       privacy_li2: "Un identificativo tecnico del dispositivo per il limite di {devices} dispositivi.",
       privacy_li3: "Lo stato della licenza (prova attiva o licenza permanente confermata).",
       privacy_h3: "3. Gestione dei pagamenti",
-      privacy_p3: "Quando disponibile, il pagamento unico di {price} viene gestito direttamente da Google Play. Sito e app non salvano dati della carta.",
+      privacy_p3: "Il pagamento unico di {price} viene gestito direttamente da Google Play. Sito e app non salvano dati della carta.",
       privacy_h4: "4. I tuoi diritti ed eliminazione",
       privacy_p4: "Puoi richiedere info sull'email collegata o la cancellazione dei dati di attivazione tramite supporto.",
       privacy_h5: "5. Contatti supporto e privacy",
@@ -985,7 +937,7 @@
       terms_h1: "1. Scopo dell'app",
       terms_p1: "Fartir Cut è un'app mobile per selezionare i momenti migliori delle registrazioni, modificare la timeline e salvare video.",
       terms_h2: "2. Periodo di prova gratuita",
-      terms_p2: "Alla pubblicazione su Google Play, l'app offrirà {days} giorni di prova gratuita prima del pagamento.",
+      terms_p2: "L'app offre {days} giorni di prova gratuita prima del pagamento.",
       terms_h3: "3. Licenza permanente e limiti",
       terms_li1: "La licenza permanente si ottiene con pagamento unico di {price}, senza costi mensili.",
       terms_li2: "Ogni licenza è personale e valida su un massimo di {devices} dispositivi del titolare.",
@@ -1006,8 +958,6 @@
       refunds_p4: "Contatta il supporto qui sotto usando la stessa email dell'acquisto e allegando la ricevuta."
     },
     "ru": {
-      btn_interest: "Узнать о запуске",
-      interest_message: "Здравствуйте! Хочу узнать о запуске Fartir Cut для Android.",
       demo_kicker: "Результат стрижки",
       demo_title: "Реальная стрижка, собранная в серию",
       demo_sub: "Вертикальная запись из барбершопа, объединяющая этапы стрижки до финальной укладки.",
@@ -1033,11 +983,8 @@
       nav_terms: "Условия",
       nav_privacy: "Приватность",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "Скоро",
       btn_trial_ready: "Скачать в Google Play",
-      btn_download_soon: "Скоро в Google Play",
       btn_buy_available: "Купить в Google Play ({price})",
-      btn_buy_unavailable: "Скоро в Google Play",
       btn_view_license: "Подробнее о лицензии",
       hero_badge: "Лучшие моменты",
       hero_title_marked: "Снимаете [1 час], готово за [1 минуту]",
@@ -1074,17 +1021,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "{days} дней бесплатно",
       plan_trial_desc: "Проверьте на своём телефоне перед покупкой.",
-      plan_trial_status_soon: "Статус: готовится к публикации в Google Play.",
       plan_trial_status_ready: "Статус: доступно в Google Play.",
       plan_buy_kicker: "Постоянная лицензия",
       plan_buy_title: "Разовая оплата {price}",
       plan_buy_desc: "Без ежемесячных платежей, до {devices} устройств на один email.",
-      plan_buy_status_soon: "Статус: покупка откроется в Google Play после выхода приложения.",
       plan_buy_status_ready: "Статус: покупка доступна напрямую в Google Play.",
       support_card_title: "Поддержка",
       support_card_desc: "Вопросы по совместимости или лицензии? Напишите нам ниже.",
       support_email_ready: "Поддержка по email: {email}",
-      support_whatsapp_btn: "Написать в WhatsApp ({phone})",
+      support_whatsapp_btn: "Связаться",
       faq_1_q: "Что значит сохранение без сжатия?",
       faq_1_a: "Когда клипы совпадают по разрешению, ориентации и профилю без фильтров и переходов, приложение копирует исходные видеопотоки напрямую.",
       faq_2_q: "Добавление музыки сжимает видео?",
@@ -1106,7 +1051,6 @@
       buy_feat_2_desc: "Используйте на основном телефоне и ещё одном устройстве.",
       buy_feat_3_title: "Покупка через Google Play",
       buy_feat_3_desc: "Постоянная лицензия оформляется в Google Play и привязывается к аккаунту Google.",
-      buy_notice_pending: "Покупка постоянной лицензии откроется в Google Play сразу после публикации приложения.",
       buy_help_title: "Вопросы перед покупкой",
       buy_help_desc: "Если есть вопросы по совместимости или активации, обратитесь в поддержку ниже.",
       privacy_tag: "Приватность",
@@ -1130,7 +1074,7 @@
       terms_h1: "1. Назначение приложения",
       terms_p1: "Fartir Cut — мобильное приложение для отбора моментов, редактирования на таймлайне и сохранения видео.",
       terms_h2: "2. Бесплатный период",
-      terms_p2: "После выхода в Google Play приложение предоставит {days} дней бесплатного теста до оплаты.",
+      terms_p2: "Приложение предоставляет {days} дней бесплатного теста до оплаты.",
       terms_h3: "3. Лицензия и ограничения",
       terms_li1: "Постоянная лицензия выдаётся за разовый платёж {price} без подписки.",
       terms_li2: "Лицензия персональная и действует до {devices} устройств владельца.",
@@ -1151,8 +1095,6 @@
       refunds_p4: "Напишите в поддержку ниже с того же email, что при покупке, и приложите чек."
     },
     "tr": {
-      btn_interest: "Çıkış hakkında bilgi alın",
-      interest_message: "Merhaba! Android için Fartir Cut'ın çıkışı hakkında bilgi almak istiyorum.",
       demo_kicker: "Kesim sonucu",
       demo_title: "Sıralı kliplerle gerçek saç kesimi",
       demo_sub: "Kesim aşamalarını son dokunuşa kadar bir araya getiren dikey berber kaydı.",
@@ -1178,11 +1120,8 @@
       nav_terms: "Koşullar",
       nav_privacy: "Gizlilik",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "Yakında",
       btn_trial_ready: "Google Play'den indir",
-      btn_download_soon: "Yakında Google Play'de",
       btn_buy_available: "Google Play'de satın al ({price})",
-      btn_buy_unavailable: "Yakında Google Play'de",
       btn_view_license: "Lisans detaylarını gör",
       hero_badge: "En iyi anlar",
       hero_title_marked: "[1 saat] çek, [1 dakikada] bitir",
@@ -1219,17 +1158,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "{days} gün ücretsiz deneme",
       plan_trial_desc: "Satın almadan önce telefonunda ücretsiz test et.",
-      plan_trial_status_soon: "Durum: Google Play yayını hazırlanıyor.",
       plan_trial_status_ready: "Durum: Google Play'de indirmeye hazır.",
       plan_buy_kicker: "Kalıcı lisans",
       plan_buy_title: "Tek seferlik {price} ödeme",
       plan_buy_desc: "Aylık ücret yok, aynı e-postaya bağlı {devices} cihaza kadar geçerli.",
-      plan_buy_status_soon: "Durum: uygulama yayınlandığında Google Play üzerinden satın alma açılır.",
       plan_buy_status_ready: "Durum: satın alma doğrudan Google Play üzerinden açık.",
       support_card_title: "Destek",
       support_card_desc: "Uyumluluk veya lisans hakkında sorun mu var? Aşağıdan ulaş.",
       support_email_ready: "E-posta desteği: {email}",
-      support_whatsapp_btn: "WhatsApp'tan yaz ({phone})",
+      support_whatsapp_btn: "İletişim",
       faq_1_q: "Sıkıştırmasız kaydetmek ne demek?",
       faq_1_a: "Klipler filtre veya geçiş olmadan aynı çözünürlük ve teknik profile sahip olduğunda uygulama orijinal video paketlerini doğrudan kopyalar.",
       faq_2_q: "Müzik eklemek videoyu sıkıştırır mı?",
@@ -1251,7 +1188,6 @@
       buy_feat_2_desc: "Ana telefonunda ve ikinci bir cihazında kullan.",
       buy_feat_3_title: "Google Play ile satın alma",
       buy_feat_3_desc: "Kalıcı lisans Google Play üzerinden Google hesabına tanımlanır.",
-      buy_notice_pending: "Kalıcı lisans satışı, uygulama Google Play'de yayınlandıktan sonra açılacaktır.",
       buy_help_title: "Satın almadan önce sorular",
       buy_help_desc: "Uyumluluk veya etkinleştirme için aşağıdaki destekten ulaşabilirsin.",
       privacy_tag: "Gizlilik",
@@ -1265,7 +1201,7 @@
       privacy_li2: "{devices} cihaz sınırını korumak için teknik cihaz kimliği.",
       privacy_li3: "Lisans durumu (deneme süresi veya kalıcı lisans).",
       privacy_h3: "3. Ödeme işlemi",
-      privacy_p3: "Aktif olduğunda {price} tek seferlik ödeme doğrudan Google Play üzerinden işlenir. Kart bilgisi saklanmaz.",
+      privacy_p3: "{price} tek seferlik ödeme doğrudan Google Play üzerinden işlenir. Kart bilgisi saklanmaz.",
       privacy_h4: "4. Hakların ve veri silme",
       privacy_p4: "Destek üzerinden bağlı e-postan hakkında bilgi alabilir veya aktivasyon kayıtlarının silinmesini isteyebilirsin.",
       privacy_h5: "5. Destek ve gizlilik iletişimi",
@@ -1275,7 +1211,7 @@
       terms_h1: "1. Uygulamanın amacı",
       terms_p1: "Fartir Cut, kesim kayıtlarından en iyi anları seçmek, zaman çizelgesinde düzenlemek ve kaydetmek için tasarlanmış mobil uygulamadır.",
       terms_h2: "2. Ücretsiz deneme süresi",
-      terms_p2: "Google Play'de yayınlandığında ödeme öncesi {days} gün ücretsiz deneme sunulur.",
+      terms_p2: "Ödeme öncesi {days} gün ücretsiz deneme sunulur.",
       terms_h3: "3. Kalıcı lisans ve sınırlar",
       terms_li1: "Kalıcı lisans aylık ücret olmadan {price} tek seferlik ödeme ile verilir.",
       terms_li2: "Her lisans kişiseldir ve sahibine ait en fazla {devices} cihazda geçerlidir.",
@@ -1296,8 +1232,6 @@
       refunds_p4: "Aşağıdaki destekten satın alma e-postan ve sipariş makbuzunla iletişime geç."
     },
     "ar": {
-      btn_interest: "استفسر عن الإطلاق",
-      interest_message: "مرحباً! أود معرفة المزيد عن إطلاق Fartir Cut لنظام Android.",
       demo_kicker: "نتيجة القصة",
       demo_title: "قصة حقيقية مجمّعة في تسلسل",
       demo_sub: "تسجيل عمودي من صالون الحلاقة يجمع مراحل القصة حتى اللمسة النهائية.",
@@ -1323,11 +1257,8 @@
       nav_terms: "الشروط",
       nav_privacy: "الخصوصية",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "قريباً",
       btn_trial_ready: "تنزيل من Google Play",
-      btn_download_soon: "قريباً على Google Play",
       btn_buy_available: "الشراء عبر Google Play ({price})",
-      btn_buy_unavailable: "قريباً على Google Play",
       btn_view_license: "عرض تفاصيل الترخيص",
       hero_badge: "أفضل اللحظات",
       hero_title_marked: "تصوّر [ساعة كاملة] وتنهيها في [دقيقة واحدة]",
@@ -1364,17 +1295,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "تجربة مجانية {days} أيام",
       plan_trial_desc: "اختبره على هاتفك قبل اتخاذ قرار الشراء.",
-      plan_trial_status_soon: "الحالة الحالية: قيد التحضير للنشر على Google Play.",
       plan_trial_status_ready: "الحالة الحالية: متاح للتنزيل على Google Play.",
       plan_buy_kicker: "ترخيص دائم",
       plan_buy_title: "دفعة واحدة {price}",
       plan_buy_desc: "بدون رسوم شهرية، صالح لما يصل إلى {devices} أجهزة بنفس البريد الإلكتروني.",
-      plan_buy_status_soon: "الحالة الحالية: يُفتح الشراء عبر Google Play فور نشر التطبيق.",
       plan_buy_status_ready: "الحالة الحالية: الشراء متاح مباشرة عبر Google Play.",
       support_card_title: "الدعم",
       support_card_desc: "هل لديك أسئلة حول التوافق أو التفعيل؟ تواصل معنا أدناه.",
       support_email_ready: "دعم البريد الإلكتروني: {email}",
-      support_whatsapp_btn: "تواصل عبر واتساب ({phone})",
+      support_whatsapp_btn: "تواصل",
       faq_1_q: "ماذا يعني الحفظ بدون ضغط؟",
       faq_1_a: "عندما تتطابق المقاطع في الدقة والاتجاه والمواصفات بدون فلاتر أو انتقالات، ينسخ التطبيق حزم الفيديو الأصلية مباشرة.",
       faq_2_q: "هل إضافة الموسيقى تضغط الفيديو؟",
@@ -1396,7 +1325,6 @@
       buy_feat_2_desc: "استخدمه على هاتفك الأساسي وجهاز آخر يخصك.",
       buy_feat_3_title: "الشراء عبر Google Play",
       buy_feat_3_desc: "تُربط الرخصة الدائمة مباشرة بحسابك على Google Play.",
-      buy_notice_pending: "سيُفتح شراء الرخصة الدائمة مباشرة عبر Google Play بعد نشر التطبيق.",
       buy_help_title: "أسئلة قبل الشراء",
       buy_help_desc: "لأي استفسار عن التوافق أو التفعيل تواصل مع الدعم أدناه.",
       privacy_tag: "الخصوصية",
@@ -1410,7 +1338,7 @@
       privacy_li2: "معرّف تقني للجهاز لضبط حد {devices} أجهزة.",
       privacy_li3: "حالة الترخيص (فترة تجريبية أو ترخيص دائم مؤكد).",
       privacy_h3: "3. معالجة المدفوعات",
-      privacy_p3: "عند التفعيل، تتم معالجة الدفعة الواحدة ({price}) مباشرة عبر Google Play. لا نخزن بيانات البطاقة.",
+      privacy_p3: "تتم معالجة الدفعة الواحدة ({price}) مباشرة عبر Google Play. لا نخزن بيانات البطاقة.",
       privacy_h4: "4. حقوقك وحذف البيانات",
       privacy_p4: "يمكنك طلب تفاصيل البريد المرتبط أو حذف سجلات التفعيل عبر الدعم.",
       privacy_h5: "5. التواصل للدعم والخصوصية",
@@ -1420,7 +1348,7 @@
       terms_h1: "1. الغرض من التطبيق",
       terms_p1: "Fartir Cut تطبيق هاتف لاختيار أفضل لحظات تسجيلات الحلاقة وتعديلها وحفظها على الجهاز.",
       terms_h2: "2. الفترة التجريبية المجانية",
-      terms_p2: "عند النشر على Google Play يوفر التطبيق {days} أيام مجانية لتجربته قبل الدفع.",
+      terms_p2: "يوفر التطبيق {days} أيام مجانية لتجربته قبل الدفع.",
       terms_h3: "3. الترخيص الدائم والحدود",
       terms_li1: "يُمنح الترخيص الدائم مقابل دفعة واحدة {price} بدون رسوم شهرية.",
       terms_li2: "الترخيص شخصي وصالح على {devices} أجهزة بحد أقصى للمالك نفسه.",
@@ -1441,8 +1369,6 @@
       refunds_p4: "تواصل مع الدعم أدناه بنفس بريد الشراء مع إرفاق إيصال الطلب."
     },
     "hi": {
-      btn_interest: "लॉन्च के बारे में जानें",
-      interest_message: "नमस्ते! मैं Android के लिए Fartir Cut के लॉन्च के बारे में जानना चाहता हूँ।",
       demo_kicker: "हेयरकट परिणाम",
       demo_title: "क्रम में जुड़ा असली हेयरकट",
       demo_sub: "बार्बरशॉप की वर्टिकल रिकॉर्डिंग जिसमें कट के चरणों को अंतिम लुक तक जोड़ा गया है।",
@@ -1468,11 +1394,8 @@
       nav_terms: "शर्तें",
       nav_privacy: "गोपनीयता",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "जल्द आ रहा है",
       btn_trial_ready: "Google Play से डाउनलोड करें",
-      btn_download_soon: "Google Play पर जल्द आ रहा है",
       btn_buy_available: "Google Play पर खरीदें ({price})",
-      btn_buy_unavailable: "जल्द ही Google Play पर",
       btn_view_license: "लाइसेंस विवरण देखें",
       hero_badge: "बेहतरीन पल",
       hero_title_marked: "[1 घंटा] रिकॉर्ड करें, [1 मिनट] में पूरा",
@@ -1509,17 +1432,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "{days} दिन मुफ्त ट्रायल",
       plan_trial_desc: "खरीदने से पहले अपने फोन पर टेस्ट करें।",
-      plan_trial_status_soon: "वर्तमान स्थिति: Google Play पर रिलीज़ की तैयारी।",
       plan_trial_status_ready: "वर्तमान स्थिति: Google Play पर डाउनलोड के लिए तैयार।",
       plan_buy_kicker: "स्थायी लाइसेंस",
       plan_buy_title: "{price} का एकमुश्त भुगतान",
       plan_buy_desc: "कोई मासिक शुल्क नहीं, एक ही ईमेल पर {devices} डिवाइस तक मान्य।",
-      plan_buy_status_soon: "वर्तमान स्थिति: ऐप लाइव होने पर Google Play पर खरीदारी खुलेगी।",
       plan_buy_status_ready: "वर्तमान स्थिति: Google Play पर खरीदारी उपलब्ध है।",
       support_card_title: "सहायता",
       support_card_desc: "संगतता या लाइसेंस पर सवाल हैं? नीचे संपर्क करें।",
       support_email_ready: "ईमेल सहायता: {email}",
-      support_whatsapp_btn: "WhatsApp पर चैट करें ({phone})",
+      support_whatsapp_btn: "संपर्क",
       faq_1_q: "बिना कम्प्रेशन सेव करने का क्या मतलब है?",
       faq_1_a: "जब क्लिप बिना फ़िल्टर या ट्रांज़िशन के समान रेज़ॉल्यूशन और तकनीकी प्रोफ़ाइल में होते हैं, तो ऐप मूल वीडियो पैकेट सीधे कॉपी करता है।",
       faq_2_q: "क्या म्यूज़िक जोड़ने से वीडियो दबता है?",
@@ -1541,7 +1462,6 @@
       buy_feat_2_desc: "मुख्य फोन और अपने एक अन्य डिवाइस पर उपयोग करें।",
       buy_feat_3_title: "Google Play से खरीदारी",
       buy_feat_3_desc: "स्थायी लाइसेंस Google Play के जरिए आपके Google खाते से जुड़ता है।",
-      buy_notice_pending: "ऐप प्रकाशित होने के बाद Google Play पर स्थायी लाइसेंस की खरीदारी शुरू होगी।",
       buy_help_title: "खरीदने से पहले सवाल",
       buy_help_desc: "संगतता या एक्टिवेशन के लिए नीचे सहायता से संपर्क करें।",
       privacy_tag: "गोपनीयता",
@@ -1555,7 +1475,7 @@
       privacy_li2: "{devices}-डिवाइस सीमा लागू करने के लिए तकनीकी डिवाइस आईडी।",
       privacy_li3: "लाइसेंस स्थिति (ट्रायल या स्थायी लाइसेंस)।",
       privacy_h3: "3. भुगतान प्रक्रिया",
-      privacy_p3: "उपलब्ध होने पर {price} का भुगतान सीधे Google Play से होगा। कार्ड विवरण यहां सेव नहीं होता।",
+      privacy_p3: "{price} का भुगतान सीधे Google Play से होता है। कार्ड विवरण यहां सेव नहीं होता।",
       privacy_h4: "4. आपके अधिकार और डेटा हटाना",
       privacy_p4: "आप सहायता के ज़रिए जुड़े ईमेल की जानकारी या एक्टिवेशन रिकॉर्ड हटाने का अनुरोध कर सकते हैं।",
       privacy_h5: "5. सहायता और गोपनीयता संपर्क",
@@ -1565,7 +1485,7 @@
       terms_h1: "1. ऐप का उद्देश्य",
       terms_p1: "Fartir Cut रिकॉर्डिंग से खास पल चुनने, टाइमलाइन पर एडिट करने और वीडियो सेव करने का मोबाइल ऐप है।",
       terms_h2: "2. मुफ्त ट्रायल अवधि",
-      terms_p2: "Google Play पर रिलीज़ के बाद भुगतान से पहले {days} दिन का मुफ्त ट्रायल मिलेगा।",
+      terms_p2: "भुगतान से पहले {days} दिन का मुफ्त ट्रायल मिलता है।",
       terms_h3: "3. स्थायी लाइसेंस और सीमाएं",
       terms_li1: "स्थायी लाइसेंस {price} के एकमुश्त भुगतान पर बिना मासिक शुल्क मिलता है।",
       terms_li2: "प्रत्येक लाइसेंस व्यक्तिगत है और मालिक के {devices} डिवाइस तक मान्य है।",
@@ -1586,8 +1506,6 @@
       refunds_p4: "खरीद वाले ईमेल और ऑर्डर रसीद के साथ नीचे सहायता से संपर्क करें।"
     },
     "ja": {
-      btn_interest: "公開について問い合わせる",
-      interest_message: "こんにちは。Android向けFartir Cutの公開について知りたいです。",
       demo_kicker: "カット仕上がり",
       demo_title: "一連の流れにまとめた実際のカット",
       demo_sub: "カットの各工程から仕上げまでを縦型シーケンスにまとめた実際の理容動画。",
@@ -1613,11 +1531,8 @@
       nav_terms: "規約",
       nav_privacy: "プライバシー",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "近日公開",
       btn_trial_ready: "Google Play で入手",
-      btn_download_soon: "Google Play で近日公開",
       btn_buy_available: "Google Play で購入 ({price})",
-      btn_buy_unavailable: "Google Play で近日公開",
       btn_view_license: "ライセンス詳細を見る",
       hero_badge: "ベストシーン",
       hero_title_marked: "[1時間]の録画を[1分]で仕上げる",
@@ -1654,17 +1569,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "{days}日間無料トライアル",
       plan_trial_desc: "購入前にご自身の端末で動作をお試しいただけます。",
-      plan_trial_status_soon: "現在の状況：Google Play 公開準備中。",
       plan_trial_status_ready: "現在の状況：Google Play で配信中。",
       plan_buy_kicker: "買い切りライセンス",
       plan_buy_title: "1回払い {price}",
       plan_buy_desc: "月額課金なし。同じメールで最大{devices}台の端末まで有効。",
-      plan_buy_status_soon: "現在の状況：アプリ公開後に Google Play で購入できます。",
       plan_buy_status_ready: "現在の状況：Google Play で直接購入できます。",
       support_card_title: "サポート",
       support_card_desc: "対応端末やライセンスに関するご質問は下記までどうぞ。",
       support_email_ready: "メールサポート: {email}",
-      support_whatsapp_btn: "WhatsAppで相談 ({phone})",
+      support_whatsapp_btn: "お問い合わせ",
       faq_1_q: "無圧縮保存とはどういう意味ですか？",
       faq_1_a: "フィルターやトランジションなしで解像度・向き・仕様が一致する場合、元の映像パケットをそのままコピーして保存します。",
       faq_2_q: "BGMを追加すると画質は落ちますか？",
@@ -1686,7 +1599,6 @@
       buy_feat_2_desc: "メインのスマホともう1台の端末で利用できます。",
       buy_feat_3_title: "Google Play での購入",
       buy_feat_3_desc: "永久ライセンスは Google Play を通じて Google アカウントに紐づきます。",
-      buy_notice_pending: "永久ライセンスの購入は Google Play での公開後に利用可能になります。",
       buy_help_title: "購入前のご質問",
       buy_help_desc: "対応状況や有効化について不明点があれば下記サポートへご連絡ください。",
       privacy_tag: "プライバシー",
@@ -1710,7 +1622,7 @@
       terms_h1: "1. アプリの目的",
       terms_p1: "Fartir Cut はカット録画から見どころを抽出し、編集・保存するためのモバイルアプリです。",
       terms_h2: "2. 無料体験期間",
-      terms_p2: "Google Play 公開後、お支払い前に{days}日間の無料体験が提供されます。",
+      terms_p2: "お支払い前に{days}日間の無料体験が提供されます。",
       terms_h3: "3. 買い切りライセンスと制限",
       terms_li1: "買い切りライセンスは月額不要の1回払い{price}で付与されます。",
       terms_li2: "ライセンスは個人用で、同一所有者の最大{devices}台まで有効です。",
@@ -1731,8 +1643,6 @@
       refunds_p4: "購入時のメールアドレスと注文レシートを添えて下記サポートまでご連絡ください。"
     },
     "ko": {
-      btn_interest: "출시 문의하기",
-      interest_message: "안녕하세요! Android용 Fartir Cut 출시에 대해 알고 싶습니다.",
       demo_kicker: "커트 결과물",
       demo_title: "시퀀스로 이어 붙인 실제 커트 영상",
       demo_sub: "커트 단계부터 마무리 스타일링까지 세로 시퀀스로 구성한 실제 바버샵 녹화본.",
@@ -1758,11 +1668,8 @@
       nav_terms: "약관",
       nav_privacy: "개인정보",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "출시 예정",
       btn_trial_ready: "Google Play에서 받기",
-      btn_download_soon: "Google Play 출시 예정",
       btn_buy_available: "Google Play에서 구매 ({price})",
-      btn_buy_unavailable: "Google Play 곧 출시",
       btn_view_license: "라이선스 상세 보기",
       hero_badge: "베스트 모먼트",
       hero_title_marked: "[1시간] 촬영하고 [1분] 만에 끝내세요",
@@ -1799,17 +1706,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "{days}일 무료 체험",
       plan_trial_desc: "구매 전 내 기기에서 먼저 테스트해 보세요.",
-      plan_trial_status_soon: "현재 상태: Google Play 출시 준비 중.",
       plan_trial_status_ready: "현재 상태: Google Play에서 다운로드 가능.",
       plan_buy_kicker: "영구 라이선스",
       plan_buy_title: "{price} 일회성 결제",
       plan_buy_desc: "월 요금 없이 동일 이메일로 최대 {devices}대 기기에서 사용 가능.",
-      plan_buy_status_soon: "현재 상태: 앱 출시 후 Google Play에서 구매할 수 있습니다.",
       plan_buy_status_ready: "현재 상태: Google Play에서 바로 구매 가능합니다.",
       support_card_title: "지원",
       support_card_desc: "호환성이나 라이선스 문의는 아래로 연락해 주세요.",
       support_email_ready: "이메일 지원: {email}",
-      support_whatsapp_btn: "WhatsApp으로 문의 ({phone})",
+      support_whatsapp_btn: "문의",
       faq_1_q: "무압축 저장이란 무엇인가요?",
       faq_1_a: "필터나 전환 없이 클립의 해상도·방향·사양이 같으면 원본 비디오 패킷을 그대로 복사해 화질 저하 없이 저장합니다.",
       faq_2_q: "음악을 추가하면 영상이 압축되나요?",
@@ -1831,7 +1736,6 @@
       buy_feat_2_desc: "주 휴대폰과 추가 기기 1대에서 함께 사용하세요.",
       buy_feat_3_title: "Google Play 구매",
       buy_feat_3_desc: "영구 라이선스는 Google Play를 통해 Google 계정에 연결됩니다.",
-      buy_notice_pending: "영구 라이선스 구매는 Google Play 출시 후 바로 이용할 수 있습니다.",
       buy_help_title: "구매 전 문의",
       buy_help_desc: "호환성이나 활성화 문의는 아래 지원 채널을 이용해 주세요.",
       privacy_tag: "개인정보",
@@ -1855,7 +1759,7 @@
       terms_h1: "1. 앱의 목적",
       terms_p1: "Fartir Cut은 헤어컷 녹화에서 주요 장면을 선택하고 타임라인을 편집해 저장하는 모바일 앱입니다.",
       terms_h2: "2. 무료 체험 기간",
-      terms_p2: "Google Play 출시 후 결제 전 {days}일 무료 체험이 제공됩니다.",
+      terms_p2: "결제 전 {days}일 무료 체험이 제공됩니다.",
       terms_h3: "3. 영구 라이선스 및 제한",
       terms_li1: "영구 라이선스는 월 요금 없는 {price} 일회성 결제로 부여됩니다.",
       terms_li2: "각 라이선스는 개인용이며 소유자의 기기 최대 {devices}대에서 유효합니다.",
@@ -1876,8 +1780,6 @@
       refunds_p4: "구매 시 사용한 이메일과 주문 영수증을 포함해 아래 지원으로 연락해 주세요."
     },
     "zh-CN": {
-      btn_interest: "咨询发布信息",
-      interest_message: "你好！我想了解 Android 版 Fartir Cut 的发布信息。",
       demo_kicker: "剪发成片",
       demo_title: "按序列拼接的真实理发成片",
       demo_sub: "将理发各阶段直到最终造型串联而成的竖屏实拍视频。",
@@ -1903,11 +1805,8 @@
       nav_terms: "条款",
       nav_privacy: "隐私",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "即将上线",
       btn_trial_ready: "前往 Google Play 下载",
-      btn_download_soon: "即将上线 Google Play",
       btn_buy_available: "在 Google Play 购买 ({price})",
-      btn_buy_unavailable: "即将在 Google Play 上线",
       btn_view_license: "查看授权详情",
       hero_badge: "精彩瞬间",
       hero_title_marked: "录制[1小时]，[1分钟]完成剪辑",
@@ -1944,17 +1843,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "{days}天免费试用",
       plan_trial_desc: "购买前可先在你的手机上充分测试。",
-      plan_trial_status_soon: "当前状态：正在准备上架 Google Play。",
       plan_trial_status_ready: "当前状态：已在 Google Play 开放下载。",
       plan_buy_kicker: "永久授权",
       plan_buy_title: "一次性付款 {price}",
       plan_buy_desc: "无月费，同一邮箱最多可在 {devices} 台设备上使用。",
-      plan_buy_status_soon: "当前状态：应用上线后在 Google Play 开放购买。",
       plan_buy_status_ready: "当前状态：可直接在 Google Play 购买。",
       support_card_title: "支持",
       support_card_desc: "对兼容性或授权有疑问？请在下方联系我们。",
       support_email_ready: "邮箱支持：{email}",
-      support_whatsapp_btn: "通过 WhatsApp 联系 ({phone})",
+      support_whatsapp_btn: "联系",
       faq_1_q: "什么是无压缩保存？",
       faq_1_a: "当片段分辨率、方向和技术参数一致且无滤镜转场时，应用会直接拷贝原始视频流，不对画面进行重新压缩。",
       faq_2_q: "添加音乐会压缩视频画面吗？",
@@ -1976,7 +1873,6 @@
       buy_feat_2_desc: "可在你的主力手机和另一台备用设备上使用。",
       buy_feat_3_title: "通过 Google Play 购买",
       buy_feat_3_desc: "永久授权通过 Google Play 办理，并绑定至你的 Google 账号。",
-      buy_notice_pending: "应用上线 Google Play 后将直接开放永久授权购买。",
       buy_help_title: "购买前疑问",
       buy_help_desc: "如有兼容性或激活问题，请联系下方支持团队。",
       privacy_tag: "隐私",
@@ -1990,7 +1886,7 @@
       privacy_li2: "用于控制 {devices} 台设备上限的技术设备标识符。",
       privacy_li3: "授权状态（试用中或已确认永久授权）。",
       privacy_h3: "3. 支付处理",
-      privacy_p3: "开放后，{price} 一次性付款将直接由 Google Play 处理。本网站和应用不保存银行卡信息。",
+      privacy_p3: "{price} 一次性付款直接由 Google Play 处理。本网站和应用不保存银行卡信息。",
       privacy_h4: "4. 你的权利与删除",
       privacy_p4: "你可以通过支持渠道查询绑定邮箱或申请删除激活记录。",
       privacy_h5: "5. 支持与隐私联系",
@@ -2000,7 +1896,7 @@
       terms_h1: "1. 应用用途",
       terms_p1: "Fartir Cut 是一款用于筛选剪发录像精彩片段、编辑时间线并保存视频的移动应用。",
       terms_h2: "2. 免费试用期",
-      terms_p2: "上线 Google Play 后，应用将提供 {days} 天免费试用，满意后再付款。",
+      terms_p2: "应用提供 {days} 天免费试用，满意后再付款。",
       terms_h3: "3. 永久授权与限制",
       terms_li1: "永久授权通过一次性付款 {price} 获得，无任何月费。",
       terms_li2: "每份授权仅供个人使用，最多支持同一持有人名下 {devices} 台设备。",
@@ -2021,8 +1917,6 @@
       refunds_p4: "请使用购买时的同一邮箱并附上订单收据，通过下方支持联系我们。"
     },
     "id": {
-      btn_interest: "Tanyakan peluncurannya",
-      interest_message: "Halo! Saya ingin tahu tentang peluncuran Fartir Cut untuk Android.",
       demo_kicker: "Hasil potongan",
       demo_title: "Potongan nyata yang dirangkai berurutan",
       demo_sub: "Rekaman vertikal barbershop yang menyatukan tahapan potong rambut hingga hasil akhir.",
@@ -2048,11 +1942,8 @@
       nav_terms: "Syarat",
       nav_privacy: "Privasi",
       btn_nav_ready: "Google Play",
-      btn_nav_soon: "Segera",
       btn_trial_ready: "Unduh di Google Play",
-      btn_download_soon: "Segera di Google Play",
       btn_buy_available: "Beli di Google Play ({price})",
-      btn_buy_unavailable: "Segera di Google Play",
       btn_view_license: "Lihat detail lisensi",
       hero_badge: "Momen terbaik",
       hero_title_marked: "Rekam [1 jam], beres dalam [1 menit]",
@@ -2089,17 +1980,15 @@
       plan_trial_kicker: "Google Play",
       plan_trial_title: "Uji coba gratis {days} hari",
       plan_trial_desc: "Coba di ponselmu sebelum memutuskan membeli.",
-      plan_trial_status_soon: "Status saat ini: persiapan rilis di Google Play.",
       plan_trial_status_ready: "Status saat ini: siap diunduh di Google Play.",
       plan_buy_kicker: "Lisensi permanen",
       plan_buy_title: "Pembayaran sekali {price}",
       plan_buy_desc: "Tanpa biaya bulanan, berlaku hingga {devices} perangkat dengan email yang sama.",
-      plan_buy_status_soon: "Status saat ini: pembelian dibuka di Google Play setelah aplikasi rilis.",
       plan_buy_status_ready: "Status saat ini: pembelian tersedia langsung di Google Play.",
       support_card_title: "Dukungan",
       support_card_desc: "Ada pertanyaan soal kompatibilitas atau lisensi? Hubungi di bawah.",
       support_email_ready: "Dukungan email: {email}",
-      support_whatsapp_btn: "Chat di WhatsApp ({phone})",
+      support_whatsapp_btn: "Kontak",
       faq_1_q: "Apa maksud menyimpan tanpa kompresi?",
       faq_1_a: "Jika klip memiliki resolusi, orientasi, dan profil teknis yang sama tanpa filter atau transisi, aplikasi menyalin paket video asli secara langsung.",
       faq_2_q: "Apakah menambah musik mengompres video?",
@@ -2121,7 +2010,6 @@
       buy_feat_2_desc: "Gunakan di ponsel utama dan satu perangkat tambahanmu.",
       buy_feat_3_title: "Pembelian lewat Google Play",
       buy_feat_3_desc: "Lisensi permanen dikelola lewat Google Play dan terhubung ke akun Google kamu.",
-      buy_notice_pending: "Pembelian lisensi permanen akan dibuka langsung di Google Play setelah aplikasi rilis.",
       buy_help_title: "Pertanyaan sebelum membeli",
       buy_help_desc: "Jika ada pertanyaan tentang kompatibilitas atau aktivasi, hubungi dukungan di bawah.",
       privacy_tag: "Privasi",
@@ -2135,7 +2023,7 @@
       privacy_li2: "ID teknis perangkat untuk menerapkan batas {devices} perangkat.",
       privacy_li3: "Status lisensi (masa uji coba atau lisensi permanen aktif).",
       privacy_h3: "3. Pemrosesan pembayaran",
-      privacy_p3: "Saat tersedia, pembayaran sekali {price} diproses langsung oleh Google Play. Situs dan aplikasi tidak menyimpan data kartu.",
+      privacy_p3: "Pembayaran sekali {price} diproses langsung oleh Google Play. Situs dan aplikasi tidak menyimpan data kartu.",
       privacy_h4: "4. Hakmu dan penghapusan data",
       privacy_p4: "Kamu dapat meminta info email tertaut atau penghapusan catatan aktivasi melalui dukungan.",
       privacy_h5: "5. Kontak dukungan dan privasi",
@@ -2145,7 +2033,7 @@
       terms_h1: "1. Tujuan aplikasi",
       terms_p1: "Fartir Cut adalah aplikasi seluler untuk memilih momen terbaik rekaman potong rambut, mengedit linimasa, dan menyimpan video.",
       terms_h2: "2. Masa uji coba gratis",
-      terms_p2: "Setelah rilis di Google Play, aplikasi memberi {days} hari uji coba gratis sebelum membayar.",
+      terms_p2: "Aplikasi memberi {days} hari uji coba gratis sebelum membayar.",
       terms_h3: "3. Lisensi permanen dan batas",
       terms_li1: "Lisensi permanen diberikan dengan pembayaran sekali {price}, tanpa biaya bulanan.",
       terms_li2: "Setiap lisensi bersifat pribadi dan berlaku di maksimal {devices} perangkat milik pemegang lisensi.",
@@ -2210,14 +2098,7 @@
     return url.hostname === "play.google.com" && url.pathname === "/store/apps/details" && url.searchParams.get("id") ? safe : "";
   }
 
-  function urlInteresse(dict) {
-    var phone = String(c.WHATSAPP_SUPORTE || "").replace(/\D/g, "");
-    if (phone.length === 10 || phone.length === 11) phone = "55" + phone;
-    if (!/^\d{12,15}$/.test(phone)) return "";
-    return "https://wa.me/" + phone + "?text=" + encodeURIComponent(dict.interest_message);
-  }
-
-  function atualizarVideo() {
+  function atualizarVideo(requested) {
     var section = document.querySelector('[data-role="demo-section"]');
     var video = document.querySelector('[data-role="demo-video"]');
     if (!section || !video) return;
@@ -2231,6 +2112,8 @@
       } catch (e) {}
     }
     section.hidden = !source;
+    // O resultado completo só é requisitado ao abrir a demonstração.
+    if (source && !requested && video.preload === "none") return;
     if (source) {
       var webmSrc = /\.mp4($|\?)/i.test(source) ? source.replace(/\.mp4($|\?)/i, ".webm$1") : "";
       if (webmSrc && !video.querySelector('source[type="video/webm"]')) {
@@ -2258,91 +2141,13 @@
   }
 
   function atualizarEstadoInterativo(lang, dict, vars) {
-    var playUrl = c.PUBLICACAO_CONFIRMADA === true ? urlPlay(c.PLAY_STORE_URL) : "";
-    var hasPlay = Boolean(playUrl);
-    var interestUrl = urlInteresse(dict);
-
-    var heroBtns = document.querySelectorAll('[data-role="download-btn"]');
-    for (var i = 0; i < heroBtns.length; i++) {
-      var btn = heroBtns[i];
-      var span = btn.querySelector("[data-btn-label]");
-      if (hasPlay) {
-        btn.href = playUrl;
-        btn.target = "_blank";
-        btn.rel = "noopener";
-        btn.removeAttribute("aria-disabled");
-        btn.classList.remove("is-disabled");
-        if (span) span.textContent = interpolar(dict.btn_trial_ready, vars);
-      } else if (interestUrl) {
-        btn.href = interestUrl;
-        btn.target = "_blank";
-        btn.rel = "noopener";
-        btn.removeAttribute("aria-disabled");
-        btn.classList.remove("is-disabled");
-        if (span) span.textContent = dict.btn_interest;
-      } else {
-        btn.removeAttribute("href");
-        btn.removeAttribute("target");
-        btn.removeAttribute("rel");
-        btn.setAttribute("aria-disabled", "true");
-        btn.classList.add("is-disabled");
-        if (span) span.textContent = interpolar(dict.btn_download_soon, vars);
-      }
-    }
-
-    var navBtn = document.querySelector('[data-role="nav-primary"]');
-    if (navBtn) {
-      var navSpan = navBtn.querySelector("[data-btn-label]");
-      if (hasPlay) {
-        navBtn.href = playUrl;
-        navBtn.target = "_blank";
-        navBtn.rel = "noopener";
-        navBtn.removeAttribute("aria-disabled");
-        navBtn.classList.remove("is-disabled");
-        if (navSpan) navSpan.textContent = dict.btn_nav_ready;
-      } else {
-        navBtn.href = document.body.getAttribute("data-page") === "home" ? "#como-funciona" : "../#como-funciona";
-        navBtn.removeAttribute("target");
-        navBtn.removeAttribute("rel");
-        navBtn.removeAttribute("aria-disabled");
-        navBtn.classList.remove("is-disabled");
-        if (navSpan) navSpan.textContent = dict.nav_how;
-      }
-    }
-
-    var trialStatuses = document.querySelectorAll('[data-role="trial-status"]');
-    for (var t = 0; t < trialStatuses.length; t++) {
-      trialStatuses[t].textContent = hasPlay ? dict.plan_trial_status_ready : dict.plan_trial_status_soon;
-    }
-
-    var buyBtn = document.querySelector('[data-role="checkout-btn"]');
-    if (buyBtn) {
-      var buySpan = buyBtn.querySelector("[data-btn-label]");
-      if (hasPlay) {
-        buyBtn.href = playUrl;
-        buyBtn.target = "_blank";
-        buyBtn.rel = "noopener";
-        buyBtn.removeAttribute("aria-disabled");
-        buyBtn.classList.remove("is-disabled");
-        if (buySpan) buySpan.textContent = interpolar(dict.btn_buy_available, vars);
-      } else {
-        buyBtn.removeAttribute("href");
-        buyBtn.removeAttribute("target");
-        buyBtn.removeAttribute("rel");
-        buyBtn.setAttribute("aria-disabled", "true");
-        buyBtn.classList.add("is-disabled");
-        if (buySpan) buySpan.textContent = dict.btn_buy_unavailable;
-      }
-    }
-
-    var buyStatus = document.querySelector('[data-role="buy-status"]');
-    if (buyStatus) {
-      buyStatus.textContent = hasPlay ? dict.plan_buy_status_ready : dict.plan_buy_status_soon;
-    }
-
-    var buyPendingNotice = document.querySelector('[data-role="buy-pending-notice"]');
-    if (buyPendingNotice) {
-      buyPendingNotice.hidden = hasPlay;
+    var playUrl = urlPlay(c.PLAY_STORE_URL);
+    var buttons = document.querySelectorAll('[data-role="download-btn"]');
+    for (var i = 0; i < buttons.length; i++) {
+      var button = buttons[i];
+      if (playUrl) button.href = playUrl;
+      var label = button.querySelector("[data-btn-label]");
+      if (label) label.textContent = dict.btn_trial_ready;
     }
 
     var hasEmail = Boolean(c.EMAIL_SUPORTE && c.EMAIL_SUPORTE.indexOf("@") !== -1);
@@ -2372,7 +2177,7 @@
         wEl.target = "_blank";
         wEl.rel = "noopener";
         var wLabel = wEl.querySelector("[data-btn-label]");
-        var txt = interpolar(dict.support_whatsapp_btn, { phone: c.WHATSAPP_INTERNACIONAL || c.WHATSAPP_SUPORTE });
+        var txt = dict.support_whatsapp_btn;
         if (wLabel) wLabel.textContent = txt;
         else wEl.textContent = txt;
       }
@@ -2473,7 +2278,8 @@
 
   window.CUT_I18N = {
     STRINGS: STRINGS,
-    setLang: aplicarIdioma
+    setLang: aplicarIdioma,
+    loadDemo: function () { atualizarVideo(true); }
   };
 
   document.addEventListener("DOMContentLoaded", function () {
