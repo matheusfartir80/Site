@@ -51,7 +51,6 @@
   // face e a lateral do aparelho e, quando visíveis, os cinco cartões.
   const silhouette = $('#contour')
   const signature = $('.signature')
-  const stillFrames = [0, 72, 150, 220, 290, 374, 435, 466, 467]
   let outlineFrame = -1
   function contour(frame) {
     const index = Math.min(467, frame)
@@ -79,175 +78,205 @@
     silhouette.setAttribute('d', paths.join(''))
   }
 
-// O canvas usa o tamanho físico da área visível, limitado pelo maior original.
+  // Teste A/B: canvas e fontes sempre em 1440 px, inclusive em movimento.
   const canvas = $('#frames')
-  const ctx = canvas.getContext('2d', { alpha: false })
   const keys = stops.map(t => Math.round(t * fps))
-  const staticOnly = () => reduced.matches || navigator.connection?.saveData || !ctx
-  const local = location.protocol === 'file:' || !window.fetch
-  const files = new Map()
-  const decoded = new Map()
-  const fetching = new Set()
-  const decoding = new Set()
-  const failed = new Set()
-  const fileName = i => 'midia/frames/frame_' + String(i + 1).padStart(4, '0') + '.webp'
-  const valid = i => i >= 0 && i <= lastFrame
-  let target = -1, painted = -1, direction = 1, posterIndex = 0
-  let nearby = [], preload = [], drawId = 0
+  const boxes = [[384,96,696,1344],[384,72,720,1368],[360,72,744,1368],[360,72,744,1368],[360,72,744,1368],[360,72,744,1368],[360,48,744,1392],[360,24,744,1416],[360,0,768,1440],[336,0,792,1440],[336,0,792,1440],[336,0,816,1440],[288,0,864,1416],[216,0,984,1392],[144,0,1080,1392],[96,0,1128,1368],[96,0,1152,1368],[96,0,1152,1368],[96,0,1152,1368],[96,0,1152,1368],[96,0,1152,1368],[96,0,1152,1368],[96,0,1152,1368],[120,0,1128,1368],[120,0,1128,1368],[168,0,1080,1368],[216,0,1008,1368],[240,0,960,1392],[264,0,912,1416],[264,0,912,1416],[192,0,960,1416],[144,0,960,1416],[72,0,1032,1392],[48,24,1128,1344],[48,72,1224,1272],[48,120,1296,1200],[48,144,1344,1152],[48,144,1368,1152],[48,168,1368,1128],[24,168,1392,1104],[24,144,1392,1128],[48,96,1344,1200],[72,24,1320,1296],[144,0,1248,1368],[240,0,1152,1392],[288,0,1104,1392],[288,0,1104,1392],[264,0,1080,1392],[240,0,1032,1392],[240,0,960,1368],[216,0,1008,1344],[216,0,1008,1320],[192,0,1056,1320],[168,0,1128,1320],[144,0,1200,1320],[144,0,1248,1344],[120,0,1296,1344],[120,0,1296,1344],[144,0,1272,1392],[144,0,1224,1416],[192,0,1128,1440],[216,0,1032,1440],[240,0,984,1440],[240,0,960,1440],[240,0,960,1416],[240,0,960,1416],[240,0,960,1392],[240,0,960,1368],[216,0,1008,1368],[192,0,1056,1368],[168,0,1080,1368],[144,0,1104,1368],[120,0,1152,1368],[96,0,1176,1368],[72,0,1200,1368],[48,0,1224,1368],[48,0,1224,1368],[48,0,1224,1392],[72,0,1200,1392],[96,0,1152,1416],[120,0,1104,1416],[144,0,1080,1416],[192,0,1008,1440],[216,0,960,1440],[216,0,960,1440],[240,0,936,1440],[240,0,936,1416],[264,0,888,1416],[264,0,888,1416],[264,0,912,1416],[264,0,936,1416],[240,0,960,1416],[240,0,984,1440],[240,0,984,1440],[240,0,1008,1440],[216,0,1032,1440],[216,0,1056,1440],[216,0,1080,1440],[216,0,1080,1440],[216,0,1104,1440],[216,0,1104,1440],[216,0,1104,1416],[216,0,1080,1416],[216,0,1080,1416],[216,0,1056,1416],[216,0,1032,1392],[240,0,1008,1392],[240,0,984,1392],[264,0,936,1392],[264,0,912,1416],[264,0,888,1440],[264,0,888,1440],[264,0,864,1440],[264,0,864,1440],[264,0,864,1440],[264,0,840,1440],[288,0,816,1440]]
+  const local = location.protocol === 'file:'
+  const stillOnly = () => reduced.matches || local || !ctx
+  const base = 'midia/fluxo/'
+  const blobs = new Map(), fetching = new Set(), failed = new Set()
+  const ready = new Map(), decoding = new Set()
+  let ctx = null, target = -1, direction = 1, painted = -1, quality = 0
+  let posterIndex = 0, pending = 0
+  let wants = [], queue = []
 
   function sizeCanvas() {
-    const side = Math.min(1440, Math.max(1080, Math.ceil(square.offsetWidth * (devicePixelRatio || 1))))
-    if (side === canvas.width || !ctx) return
-    canvas.width = canvas.height = side
-    painted = -1
-    ctx.imageSmoothingEnabled = true
-    ctx.imageSmoothingQuality = 'high'
-    if (decoded.has(target)) drawFrame()
-    else square.classList.remove('playing')
+    if (ctx) ctx.imageSmoothingQuality = 'high'
   }
 
   function showPoster() {
     const index = Math.max(0, active)
-    square.classList.remove('playing')
-    painted = -1
-    delete canvas.dataset.frame
     if (posterIndex !== index) {
       posterIndex = index
-      poster.src = 'midia/cenas/' + index + '.jpg'
+      poster.src = base + 'p' + keys[index] + '.webp'
     }
-    contour(stillFrames[index])
+    contour(keys[index])
+    painted = -1
+    quality = 0
+    canvas.dataset.detail = 'poster'
+    canvas.dataset.frame = String(keys[index] + 1)
+    square.classList.remove('playing')
   }
 
-  function drawFrame() {
-    if (!ctx || target < 0) return
-    let best = target
-    if (!decoded.has(best)) {
-      // Não volte no tempo quando uma requisição antiga chegar fora de ordem.
-      best = painted
-      for (const i of decoded.keys()) {
-        if (Math.abs(i - target) > 10 || (i - target) * direction > 0) continue
-        if (best < 0 || Math.abs(i - target) < Math.abs(best - target)) best = i
-      }
-      if (failed.has(target) && keys.includes(target)) return showPoster()
+  function redraw() {
+    if (pending) return
+    pending = requestAnimationFrame(() => { pending = 0; draw() })
+  }
+
+  function draw() {
+    if (target < 0) return
+    if (!ctx) return showPoster()
+    const frame = ready.get('p' + target)
+    const index = Math.floor(target / 4)
+    const sheet = ready.get('u' + index)
+    const level = frame ? 2 : sheet ? 1 : 0
+    if (target === painted && quality >= level) return
+    if (!level) {
+      if (painted < 0 || keys.includes(target) || Math.abs(target - painted) > 10) showPoster()
+      return
     }
-    if (best === painted || !decoded.has(best)) return
-    ctx.drawImage(decoded.get(best), 0, 0, canvas.width, canvas.height)
-    painted = best
-    canvas.dataset.frame = String(best + 1)
-    contour(best)
+    if (frame) {
+      ctx.drawImage(frame, 0, 0)
+    } else {
+      // Os recortes têm escala 1:1. O restante é ocultado pela máscara SVG.
+      const [x, y, w, h] = boxes[index]
+      const k = target % 4
+      ctx.drawImage(sheet, (k % 2) * w, Math.floor(k / 2) * h, w, h, x, y, w, h)
+    }
+    painted = target
+    quality = level
+    contour(target)
+    canvas.dataset.frame = String(target + 1)
+    canvas.dataset.detail = frame ? 'hd' : 'ultra'
     square.classList.add('playing')
   }
 
-  function queueDraw() {
-    if (!drawId) drawId = requestAnimationFrame(() => { drawId = 0; drawFrame() })
-  }
-
-  async function download(i) {
-    fetching.add(i)
+  async function download(n) {
+    fetching.add(n)
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 20000)
     try {
-      const response = await fetch(fileName(i))
+      const response = await fetch(base + 'y' + n + '.bin', {signal:controller.signal})
       if (!response.ok) throw Error(String(response.status))
-      files.set(i, await response.blob())
+      const blob = await response.blob()
+      const sizes = new DataView(await blob.slice(0, 12).arrayBuffer())
+      const parts = []
+      let offset = 12
+      for (let j = 0; j < 3; j++) {
+        const bytes = sizes.getUint32(j * 4, true)
+        if (!bytes) throw Error('Folha ausente')
+        parts.push(blob.slice(offset, offset + bytes, 'image/webp'))
+        offset += bytes
+      }
+      if (offset !== blob.size) throw Error('Pacote incompleto')
+      parts.forEach((part, j) => blobs.set('u' + (n * 3 + j), part))
     } catch {
-      failed.add(i)
-      if (target === i) queueDraw()
+      failed.add(n)
     } finally {
-      fetching.delete(i)
+      clearTimeout(timer)
+      fetching.delete(n)
       pump()
     }
   }
 
-  async function decode(i) {
-    decoding.add(i)
-    let url
+  async function decode(id) {
+    decoding.add(id)
+    let source
+    const stop = id[0] === 'p'
     try {
       let image
-      if (!local && window.createImageBitmap) {
-        image = await createImageBitmap(files.get(i))
-      } else {
+      if (!stop && window.createImageBitmap) {
+        try { image = await createImageBitmap(blobs.get(id)) } catch { /* Usar Image abaixo. */ }
+      }
+      if (!image) {
         image = new Image()
-        image.decoding = 'async'
-        image.src = local ? fileName(i) : (url = URL.createObjectURL(files.get(i)))
+        image.src = stop ? base + id + '.webp' : (source = URL.createObjectURL(blobs.get(id)))
         await image.decode()
       }
-      if (nearby.includes(i)) {
-        decoded.set(i, image)
-        queueDraw()
+      const [w, h] = stop ? [1440, 1440] : boxes[Number(id.slice(1))].slice(2).map(v => 2 * v)
+      if (image.width !== w || image.height !== h) {
+        image.close?.()
+        throw Error('Resolução inesperada')
+      }
+      if (wants.includes(id) && ctx) {
+        ready.set(id, image)
+        redraw()
       } else image.close?.()
     } catch {
-      failed.add(i)
-      if (target === i) queueDraw()
+      failed.add(id)
     } finally {
-      if (url) URL.revokeObjectURL(url)
-      decoding.delete(i)
+      if (source) URL.revokeObjectURL(source)
+      decoding.delete(id)
       pump()
     }
   }
 
-  // Arquivos compactados ficam disponíveis para a volta. Decodificar o filme
-  // inteiro ocuparia mais de 2 GB; mantenha somente os vizinhos do cursor.
   function pump() {
     if (document.hidden || !ctx) return
-    for (const i of nearby) {
-      if (decoding.size >= 3) break
-      if (!failed.has(i) && !decoded.has(i) && !decoding.has(i) && (local || files.has(i))) decode(i)
+    for (const n of queue) {
+      if (fetching.size >= 4) break
+      if (!fetching.has(n) && !failed.has(n) && !blobs.has('u' + n * 3)) download(n)
     }
-    if (local) return
-    for (const group of [nearby, preload]) {
-      for (const i of group) {
-        if (fetching.size >= 6) return
-        if (!files.has(i) && !fetching.has(i) && !failed.has(i)) download(i)
-      }
+    for (const id of wants) {
+      if (decoding.size >= 3) break
+      if (ready.has(id) || decoding.has(id) || failed.has(id)) continue
+      if (id[0] === 'p' || blobs.has(id)) decode(id)
     }
   }
 
-  function bufferScene(scene) {
-    preload = []
-    if (staticOnly() || local) return
-    const here = keys[scene]
-    const next = keys[Math.min(scene + 1, lastScene)]
-    const prev = keys[Math.max(0, scene - 1)]
-    preload.push(here, next, prev, ...keys)
-    // Comece com amostras distribuídas; complete os intervalos em seguida.
-    for (const stride of [8, 4, 2, 1]) {
-      for (let i = here; i < next; i += stride) preload.push(i)
+  function plan() {
+    const g = Math.floor(target / 12), h = Math.floor(target / 4), d = direction
+    const next = d > 0 ? keys.find(k => k > target) : keys.slice().reverse().find(k => k < target)
+    wants = keys.includes(target) ? ['p' + target] : []
+    queue = []
+    if (!stillOnly()) {
+      for (let i = 0; i < 9; i++) {
+        const n = g + i * d
+        if (n >= 0 && n * 12 <= lastFrame) queue.push(n)
+      }
+      if (next != null) wants.push('p' + next)
+      const count = (navigator.deviceMemory || 8) <= 4 ? 4 : 6
+      for (let i = 0; i < count; i++) {
+        const n = h + i * d
+        if (n >= 0 && n < boxes.length) wants.push('u' + n)
+      }
+      const behind = 'u' + (h - d)
+      if (ready.has(behind)) wants.push(behind)
     }
-    preload = [...new Set(preload)]
-    queueMicrotask(pump)
+    for (const [id, image] of ready) {
+      if (!wants.includes(id) || !ctx) {
+        image.close?.()
+        ready.delete(id)
+      }
+    }
+    pump()
   }
 
   function updateFrames(t) {
-    const frame = staticOnly() ? keys[Math.max(0, active)] : Math.min(lastFrame, Math.round(t * fps))
-    if (target === frame) return
+    const value = t * fps
+    const frame = stillOnly() ? keys[Math.max(0, active)]
+      : value >= lastFrame - .65 ? lastFrame : Math.round(value)
+    if (frame === target) return
     if (target >= 0) direction = Math.sign(frame - target)
     target = frame
-    if (!ctx) return showPoster()
-    nearby = [frame]
-    if (!staticOnly()) {
-      for (let step = 1; step <= 9; step++) {
-        nearby.push(frame + step * direction)
-        if (step <= 3) nearby.push(frame - step * direction)
-      }
-      nearby = nearby.filter(valid)
-    }
-    for (const [i, image] of decoded) {
-      if (nearby.includes(i)) continue
-      image.close?.()
-      decoded.delete(i)
-    }
-    if (decoded.has(frame)) drawFrame()
-    else if (staticOnly() || painted < 0 ||
-      (keys.includes(frame) && (failed.has(frame) || Math.abs(frame - painted) > 12))) showPoster()
-    pump()
+    plan()
+    draw()
   }
 
   function resumeFrames() {
     target = -1
     failed.clear()
-    bufferScene(Math.max(0, active))
     measure()
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) pump() })
+
+  function openCanvas() {
+    try { ctx = canvas.getContext('2d', {alpha:false}) } catch { ctx = null }
+    sizeCanvas()
+  }
+  openCanvas()
+  canvas.addEventListener('contextlost', () => {
+    ctx = null
+    showPoster()
+    resumeFrames()
+  })
+  canvas.addEventListener('contextrestored', () => {
+    openCanvas()
+    resumeFrames()
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { pump(); redraw() }
+  })
   window.addEventListener('online', resumeFrames)
 
   // As traduções da apresentação usam o seletor, o armazenamento e a
@@ -318,7 +347,7 @@
     const scene = Math.round(lane)
     if (scene !== active) {
       active = scene
-      bufferScene(scene)
+
       slides.forEach((panel, i) => panel.setAttribute('aria-hidden', String(i !== active)))
       updateCue()
     }
@@ -407,7 +436,7 @@
     action.style.transform = 'translateY(' + (-height * .26 * (1 - phase(endProgress, .61, 1))) + 'px)'
   }
 
-  // Uma única posição dirige a página, as legendas e o vídeo. O deslocamento
+  // Uma única posição dirige a página, as legendas e o canvas. O deslocamento
   // acumulado fica limitado para um gesto forte não atravessar várias cenas.
   let destination = 0, driving = false, speed = 0, written = 0
   let touch = null, benefitsY = 0
@@ -419,11 +448,26 @@
 
   function measure() {
     sizeCanvas()
+    const oldRange = range
+    const previousLane = oldRange > 1 && position <= oldRange + 1 ? sceneAt(position) : null
     height = hero.offsetHeight
     range = Math.max(1, story.offsetHeight - height)
     const inset = Math.max(0, 100 - $('.feature-copy').offsetTop)
     benefitsY = story.offsetHeight - inset
     bottom = Math.max(range + 1, root.scrollHeight - innerHeight)
+    // A rotação muda a altura de cada etapa. Reprojetar o progresso
+    // relativo conserva a cena, inclusive no meio de um gesto.
+    if (previousLane !== null && oldRange !== range) {
+      const proportion = range / oldRange
+      position = sceneY(previousLane)
+      destination = destination <= oldRange + 1 ? destination * proportion : benefitsY
+      if (touch?.vertical && !touch.free) {
+        touch.origin *= proportion
+        touch.start = touch.y + (touch.start - touch.y) * proportion
+      }
+      window.scrollTo({top: position, behavior: 'instant'})
+      written = scrollY
+    }
     if (!driving) position = bounded(scrollY)
     destination = bounded(destination)
     paint(position)
