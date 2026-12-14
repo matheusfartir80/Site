@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080708">
   <link rel="icon" href="data:,">
-  <style>html{background:#080708}.square{-webkit-clip-path:url(#cutout);clip-path:url(#cutout)}</style>
+  <style>html{background:#080708}</style>
   <title>Fartir Cut — Editor de vídeo para barbeiros</title>
   <meta name="description" content="O Fartir Cut seleciona os melhores momentos do corte e monta o vídeo no seu celular. Você revisa, ajusta e salva.">
-  <link rel="preload" href="midia/stage/stops/p0.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="midia/alpha/s0-63e6ca8d8.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="fontes/fontes.css">
   <link rel="stylesheet" href="engine/matriz-stage.css">
   <link rel="stylesheet" href="cut-motion-v2.css">
@@ -16,19 +16,13 @@
   <script src="cut-i18n.js" defer></script>
   <script src="cut-site.js" defer></script>
   <script src="cut-scenes.js" defer></script>
-  <script src="engine/matriz-stage.js" defer></script>
-  <script src="cut-app.js" defer></script>
+  <script src="engine/matriz-sequence.js?v=recorte1" defer></script>
+  <script src="engine/matriz-stage.js?v=recorte1" defer></script>
+  <script src="cut-app.js?v=recorte1" defer></script>
 </head>
 <body data-page="home">
   <a class="skip" href="#vantagens" data-i18n="nav_perks">Vantagens</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <filter id="ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-      <feColorMatrix type="saturate" values="0" result="neutral"/>
-      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  3 0 0 0 -1" result="bright"/>
-      <feComposite in="bright" in2="SourceGraphic" operator="in" result="inkColor"/>
-      <feComposite in="inkColor" in2="neutral" operator="over"/>
-    </filter>
-    <clipPath id="cutout" clipPathUnits="objectBoundingBox"><path id="contour" d="M455 190C460 154 491 123 524 120L818 98C851 95 874 126 870 167L763 1101C759 1142 728 1168 694 1160L398 1089C364 1081 341 1045 346 1009ZM471 199C475 164 506 133 538 131L828 109C860 107 883 137 879 177L775 1098C771 1138 740 1164 707 1156L414 1085C381 1077 358 1042 363 1007Z" transform="scale(.000833333333)"/></clipPath>
     <symbol id="link-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="go-arrow" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
     <symbol id="shears" viewBox="0 0 24 24">
@@ -46,7 +40,7 @@
     <div class="spill"></div>
     <div class="glow"></div>
     <div class="square">
-      <img id="poster" src="midia/stage/stops/p0.webp" alt="" width="1440" height="1440" fetchpriority="high">
+      <img id="poster" src="midia/alpha/s0-63e6ca8d8.webp" alt="" width="1440" height="1440" fetchpriority="high">
       <canvas id="frames" width="1440" height="1440" aria-hidden="true"></canvas>
     </div>
     <div class="shade"></div>

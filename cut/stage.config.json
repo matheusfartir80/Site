@@ -22,8 +22,8 @@
     "canvasSelector": "#frames",
     "posterSelector": "#poster",
     "wrapSelector": ".square",
-    "manifestUrl": "midia/stage/media-manifest.json",
-    "workerUrl": "engine/matriz-stage-worker.js",
+    "manifestUrl": "midia/alpha/sequence.json?v=recorte1",
+    "workerUrl": "engine/matriz-sequence.js?v=recorte1",
     "memoryBudgetMB": {
       "compact": 48,
       "mobile": 64,
@@ -31,13 +31,53 @@
     }
   },
   "stops": [
-    { "id": "grava",      "time": 0,     "frame": 0,   "label": "Você grava" },
-    { "id": "corta",      "time": 2.4,   "frame": 72,  "label": "O app corta" },
-    { "id": "escolhe",    "time": 5.2,   "frame": 156, "label": "Você escolhe" },
-    { "id": "ajusta",     "time": 7.5,   "frame": 225, "label": "Você ajusta" },
-    { "id": "ritmo",      "time": 9.83,  "frame": 295, "label": "Mude o ritmo" },
-    { "id": "filtros",    "time": 12.73, "frame": 382, "label": "Dê o seu tom" },
-    { "id": "transicoes", "time": 14.2,  "frame": 426, "label": "Ligue as cenas" },
-    { "id": "exportar",   "time": 15.55, "frame": 467, "label": "Pronto pra postar" }
+    {
+      "id": "grava",
+      "time": 0,
+      "frame": 0,
+      "label": "Você grava"
+    },
+    {
+      "id": "corta",
+      "time": 2.4,
+      "frame": 72,
+      "label": "O app corta"
+    },
+    {
+      "id": "escolhe",
+      "time": 5.2,
+      "frame": 156,
+      "label": "Você escolhe"
+    },
+    {
+      "id": "ajusta",
+      "time": 7.5,
+      "frame": 225,
+      "label": "Você ajusta"
+    },
+    {
+      "id": "ritmo",
+      "time": 9.83,
+      "frame": 295,
+      "label": "Mude o ritmo"
+    },
+    {
+      "id": "filtros",
+      "time": 12.73,
+      "frame": 382,
+      "label": "Dê o seu tom"
+    },
+    {
+      "id": "transicoes",
+      "time": 14.2,
+      "frame": 426,
+      "label": "Ligue as cenas"
+    },
+    {
+      "id": "exportar",
+      "time": 15.55,
+      "frame": 467,
+      "label": "Pronto pra postar"
+    }
   ]
 }

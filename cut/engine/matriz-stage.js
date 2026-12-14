@@ -4,7 +4,7 @@
  * para o Fartir Cut e os 1.200+ modelos do Sistema Matriz.
  *
  * Modos suportados:
- *  - "video-sequence": OffscreenCanvas em Web Worker (WebCodecs HW + Fallback WebP 1x1 + Still-Morph)
+ *  - "video-sequence": OffscreenCanvas em Web Worker (WebP com alfa ou manifesto de vídeo)
  *  - "dom-layers": Coreografia 2.5D leve em camadas CSS/DOM (restaurantes, drinks, produtos, institucionais)
  *
  * ScrollDirector Hibrido:
@@ -176,7 +176,8 @@
       const slowNet = Boolean(conn && (['slow-2g', '2g', '3g'].includes(conn.effectiveType) || (conn.downlink > 0 && conn.downlink < 4.5)));
       const compact = (navigator.deviceMemory || 8) <= 4;
       const stillOnly = this.reduced.matches || saveData || location.protocol === 'file:';
-      const supportsAvif = await detectAvifQuick();
+      const alpha = Boolean(manifest.tiers && manifest.stills);
+      const supportsAvif = !alpha && await detectAvifQuick();
 
       const rect = this.stageWrap?.getBoundingClientRect();
       const fallbackSide = this.narrow.matches
@@ -191,47 +192,62 @@
       const workerUrl = new URL(this.config.media.workerUrl || 'engine/matriz-stage-worker.js', location.href).href;
       const canOffscreen = typeof this.canvas.transferControlToOffscreen === 'function' && typeof Worker !== 'undefined';
 
-      if (canOffscreen) {
-        const offscreen = this.canvas.transferControlToOffscreen();
-        this.worker = new Worker(workerUrl);
-        this.worker.onmessage = (ev) => {
-          const msg = ev.data;
-          if (msg.type === 'ready') {
-            this.workerReady = true;
-            this.runtimeInfo = { mode: msg.mode, tierSize: msg.tierSize, canvasDim: msg.canvasDim };
-            this.canvas.dataset.engine = msg.mode;
-            this.canvas.dataset.tier = String(msg.tierSize);
-            this._sendFrame(Math.round(this.filmTime(this.sceneAt(this.position)) * this.fps));
-          } else if (msg.type === 'painted') {
-            this.canvas.dataset.frame = String(msg.frame + 1);
-            this.canvas.dataset.detail = msg.detail;
-            this.stageWrap?.classList.add('playing');
-            this.hooks.onFramePainted?.(msg.frame, msg.detail);
-          } else if (msg.type === 'stats' && this._statsResolver) {
-            this._statsResolver(msg.stats);
-            this._statsResolver = null;
-          }
-        };
-        this.worker.postMessage({
-          type: 'init',
-          canvas: offscreen,
-          manifest,
-          baseUrl,
-          physicalPx,
-          mobile: this.narrow.matches,
-          compact,
-          slowNet,
-          stillOnly,
-          supportsAvif,
-          budgetMB,
-          forceTier: this.config.media.forceTier || 0,
-          forceFallback: Boolean(this.config.media.forceFallback),
-        }, [offscreen]);
-      } else {
-        // Fallback minimalista sem OffscreenCanvas (browsers muito antigos): usa paradas AVIF/WebP direto no #poster
-        this.runtimeInfo = { mode: 'poster-fallback', tierSize: 0 };
-        this.canvas.dataset.engine = 'poster-fallback';
+      const onMessage = ({data:msg}) => {
+        if (msg.type === 'ready') {
+          this.workerReady = true;
+          this.runtimeInfo = { mode:msg.mode, tierSize:msg.tierSize, canvasDim:msg.canvasDim };
+          this.canvas.dataset.engine = msg.mode;
+          this.canvas.dataset.tier = String(msg.tierSize);
+          if (!this.stageVisible || document.hidden) this.worker.postMessage({type:'active', value:false});
+          // O usuário pode ter rolado antes de o arquivo ou o Worker ficar pronto.
+          const first = this.lastSentFrame;
+          this.lastSentFrame = -1;
+          this._sendFrame(first >= 0 ? first : 0);
+        } else if (msg.type === 'painted') {
+          this.canvas.dataset.frame = String(msg.frame + 1);
+          this.canvas.dataset.detail = msg.detail;
+          if (!this.stageWrap?.classList.contains('playing')) this.stageWrap?.classList.add('playing');
+          this.hooks.onFramePainted?.(msg.frame, msg.detail);
+        } else if (msg.type === 'stats' && this._statsResolver) {
+          this._statsResolver(msg.stats);
+          this._statsResolver = null;
+        }
+      };
+      const options = {
+        type:'init', manifest, baseUrl, physicalPx, compact, slowNet, stillOnly, supportsAvif, budgetMB,
+        mobile:this.narrow.matches,
+        forceTier:this.config.media.forceTier || 0,
+        forceFallback:Boolean(this.config.media.forceFallback)
+      };
+      const local = () => {
+        this.worker?.terminate?.();
+        this.workerReady = false;
+        if (!alpha || !global.MatrizLocalSequence) {
+          this.worker = null;
+          this.runtimeInfo = { mode:'poster-fallback', tierSize:0 };
+          this.canvas.dataset.engine = 'poster-fallback';
+          return;
+        }
+        // O canvas transferido não pode voltar à janela. Manter o pôster durante a troca.
+        this.stageWrap?.classList.remove('playing');
+        const replacement = this.canvas.cloneNode(false);
+        this.canvas.replaceWith(replacement);
+        this.canvas = replacement;
+        this.worker = new global.MatrizLocalSequence();
+        this.worker.onmessage = onMessage;
+        this.worker.postMessage({...options, canvas:replacement});
+      };
+      if (!canOffscreen || (alpha && (options.forceFallback || typeof createImageBitmap !== 'function'))) {
+        local();
+        return;
       }
+      try {
+        this.worker = new Worker(workerUrl);
+        const offscreen = this.canvas.transferControlToOffscreen();
+        this.worker.onmessage = onMessage;
+        if (alpha) this.worker.onerror = local;
+        this.worker.postMessage({...options, canvas:offscreen}, [offscreen]);
+      } catch { local(); }
     }
 
     _sendFrame(frame) {
@@ -240,7 +256,7 @@
       this.lastSentFrame = clamped;
       if (this.worker && this.workerReady) {
         this.worker.postMessage({ type: 'frame', frame: clamped });
-      } else if (this.manifest && this.poster) {
+      } else if (this.manifest?.stopAssets && this.poster) {
         // Fallback sem Worker: troca poster na parada mais proxima
         let best = this.stopFrames[0], dist = Infinity;
         for (const sf of this.stopFrames) {

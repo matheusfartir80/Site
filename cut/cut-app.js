@@ -1,6 +1,6 @@
 /**
  * Fartir Cut — Adaptador leve sobre o Matriz Stage Engine
- * Substitui os 926 linhas legadas por um conector limpo de UI, idiomas, contorno e atmosfera.
+ * Substitui os 926 linhas legadas por um conector limpo de UI, idiomas e atmosfera.
  */
 (() => {
   'use strict';
@@ -28,7 +28,6 @@
   const menu = $('#menu');
   const menuKey = $('#menukey');
   const resultLink = $('#menu [data-result]');
-  const silhouette = $('#contour');
   const trails = $('.trails');
   const near = $('.near');
   const far = $('.far');
@@ -46,34 +45,6 @@
     spark.style.width = 1 + rnd() ** 3 * 2.2 + 'px';
     spark.style.opacity = String(rnd() ** 2 * 0.45 + 0.1);
     dust.append(spark);
-  }
-
-  // Contorno SVG sincronizado exatamente ao quadro desenhado pelo Worker
-  let outlineFrame = -1;
-  function updateContour(frame) {
-    if (!window.CUT_OUTLINES) return;
-    const index = Math.min(467, Math.max(0, frame));
-    if (index === outlineFrame) return;
-    if ((index >= 444) !== (outlineFrame >= 444)) {
-      square.style.filter = index >= 444 ? 'url(#ink)' : '';
-    }
-    outlineFrame = index;
-    const paths = window.CUT_OUTLINES[index].map((q, k) => {
-      const rx = k < 2 ? 0.145 : 0.10;
-      const ry = k < 2 ? 0.068 : 0.06;
-      const pt = (a, b, f) =>
-        Math.round(q[2 * a] + (q[2 * b] - q[2 * a]) * f) + ' ' +
-        Math.round(q[2 * a + 1] + (q[2 * b + 1] - q[2 * a + 1]) * f);
-      let d = '';
-      for (let a = 0; a < 4; a++) {
-        const prev = (a + 3) % 4, nxt = (a + 1) % 4;
-        const r1 = a % 2 ? rx : ry, r2 = a % 2 ? ry : rx;
-        d += (a ? 'L' : 'M') + pt(a, prev, r1) +
-          'C' + pt(a, prev, r1 * 0.448) + ' ' + pt(a, nxt, r2 * 0.448) + ' ' + pt(a, nxt, r2);
-      }
-      return d + 'Z';
-    });
-    silhouette.setAttribute('d', paths.join(''));
   }
 
   // Traducao e textos das 8 cenas (14 idiomas preservados)
@@ -169,7 +140,7 @@
   // Inicializacao do Motor Universal MatrizStage a partir de stage.config.json
   async function boot() {
     root.classList.add('enhanced');
-    const cfg = await (await fetch('stage.config.json')).json();
+    const cfg = await (await fetch('stage.config.json?v=recorte1')).json();
     const params = new URLSearchParams(location.search);
     if (params.get('fallback') === '1') cfg.media.forceFallback = true;
     if (params.get('tier')) cfg.media.forceTier = Number(params.get('tier'));
@@ -177,7 +148,6 @@
     const pause = 15.55;
     stage = new window.MatrizStage(cfg, {
       getExitInset: () => Math.max(0, 100 - ($('.feature-copy')?.offsetTop || 0)),
-      onFramePainted: (frame) => updateContour(frame),
       onPaint: ({ y, lane, time, outgoing, endProgress, height, range, portrait, reduced: isReduced }) => {
         const incoming = phase(endProgress, 0.25, 0.74);
         const middle = outgoing * (1 - incoming);
