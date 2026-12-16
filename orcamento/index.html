@@ -6,22 +6,17 @@
   <meta name="theme-color" content="#141413">
   <meta name="description" content="Experimente cortes e barbas no orçamento visual da Fartir, em Contagem.">
   <title>Orçamento visual · Fartir</title>
-  <script>
-  if (/\/orcamento(?:\.html)?$/.test(location.pathname)) {
-    const base = document.createElement('base');
-    base.href = './orcamento/';
-    document.head.append(base);
-  }
-  </script>
+  <base href="../orcamento/">
+  <link rel="preload" as="image" href="recepcao.jpg" fetchpriority="high">
   <link rel="stylesheet" href="fontes/fontes.css">
   <link rel="stylesheet" href="estudio.css">
-  <link rel="stylesheet" href="recepcao.css?v=3">
-  <script defer src="recepcao.js?v=3"></script>
+  <link rel="stylesheet" href="recepcao.css?v=4">
+  <script defer src="recepcao.js?v=4"></script>
 </head>
 <body>
   <div class="ambient-bg" id="ambientBg" aria-hidden="true" data-base="10" data-vid-hero="0.07" data-vid-low="0.07" data-glow-y="0.0" data-glow-amt="0.085" data-glow-rgb="211,20,29">
   <div class="ambient-seam" id="ambientSeam">
-    <video id="ambientVid" autoplay loop muted playsinline preload="auto"
+    <video id="ambientVid" loop muted playsinline preload="none"
       src="fundo-fumaca.mp4"></video>
   </div>
   <div class="ambient-veil"></div>
@@ -129,9 +124,9 @@
     <div class="zoom-photo" id="zoom-photo"></div>
     <p id="zoom-caption"></p>
   </dialog>
-  <script src="../textos.js"></script>
-  <script src="config-visual.js"></script>
-  <script src="estudio.js"></script>
-<script src="../ambient-fx.js"></script>
+  <script defer src="../textos.js"></script>
+  <script defer src="config-visual.js"></script>
+  <script defer src="estudio.js"></script>
+  <script defer src="../ambient-fx.js"></script>
 </body>
 </html>

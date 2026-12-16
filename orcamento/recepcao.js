@@ -1,15 +1,9 @@
 (() => {
-  const key = 'fartir.recebeuBoasVindas';
-  const demo = location.protocol === 'file:';
-  try {
-    if (!demo && sessionStorage.getItem(key)) return;
-  } catch {}
-
   const box = document.createElement('aside');
   box.className = 'recepcao';
   box.setAttribute('aria-label', 'Boas-vindas da Fartir');
   box.innerHTML = `
-    <video playsinline preload="auto" aria-label="Fala, meu parceiro! Hoje é só corte? Barba? Ou o combo completo? Escolhe aí e vamos deixar esse visual na régua!"></video>
+    <canvas width="384" height="384" role="img" aria-label="Fala, meu parceiro! Hoje é só corte? Barba? Ou o combo completo? Escolhe aí e vamos deixar esse visual na régua!"></canvas>
     <button class="encerrar" type="button" aria-label="Fechar apresentação">×</button>
     <button class="som" type="button" aria-label="Silenciar">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -18,13 +12,34 @@
         <path class="mudo" d="m16 10 5 5m0-5-5 5"/>
       </svg><span></span>
     </button>`;
-  const video = box.querySelector('video');
+  // O navegador Mi sobrepõe controles nativos em vídeos inseridos na página.
+  const video = document.createElement('video');
+  video.playsInline = true;
+  video.disablePictureInPicture = true;
+  video.preload = 'auto';
+  const canvas = box.querySelector('canvas');
+  const context = canvas.getContext('2d');
   const som = box.querySelector('.som');
   let closed = false;
-  let blocked = false;
+  let preview = false;
   let mutedPlays = 0;
+  let frame;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const outside = 'translateY(calc(100% + 110px)) scale(.84)';
+  function paint() {
+    if (closed || video.paused) return;
+    if (video.readyState >= 2) context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    if (video.requestVideoFrameCallback) {
+      frame = video.requestVideoFrameCallback(paint);
+    } else {
+      frame = requestAnimationFrame(paint);
+    }
+  }
+  function stopPainting() {
+    if (frame === undefined) return;
+    if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(frame);
+    else cancelAnimationFrame(frame);
+  }
   function enter() {
     box.classList.add('visivel');
     box.animate(reduced ? [{opacity:0},{opacity:1}] : [
@@ -36,6 +51,7 @@
   function exit(immediate = false) {
     if (closed) return;
     closed = true;
+    stopPainting();
     video.pause();
     box.inert = true;
     document.removeEventListener('keydown', escape);
@@ -62,46 +78,64 @@
     som.setAttribute('aria-label', video.muted ? 'Ativar som' : 'Silenciar');
     som.querySelector('span').textContent = video.muted ? 'Ouvir' : '';
   }
-  som.onclick = () => {
-    video.muted = !video.muted;
-    if (blocked) {
-      blocked = false;
-      video.currentTime = 0.45;
-    }
+  function waitForTap() {
+    if (closed) return;
+    video.muted = true;
+    preview = true;
     update();
-    video.play().catch(exit);
+  }
+  som.onclick = () => {
+    if (closed) return;
+    video.muted = !video.muted;
+    if (preview) {
+      preview = false;
+      if (video.readyState >= 1) video.currentTime = 0.45;
+    }
+    if (video.error) video.load();
+    update();
+    video.play().catch(waitForTap);
   };
   box.querySelector('.encerrar').onclick = () => exit(true);
-  video.onerror = exit;
+  video.onerror = waitForTap;
   video.onended = () => {
     if (closed || !video.ended) return;
-    if (blocked && video.muted && ++mutedPlays < 3) {
+    if (preview && video.muted && ++mutedPlays < 3) {
       video.currentTime = 0.45;
-      video.play().catch(exit);
+      video.play().catch(waitForTap);
       return;
     }
     exit();
   };
   video.onplaying = () => {
     if (closed) return;
-    if (!box.classList.contains('visivel')) enter();
-    document.addEventListener('keydown', escape);
-    try { if (!demo) sessionStorage.setItem(key, '1'); } catch {}
+    stopPainting();
+    paint();
+    startBackground();
   };
+  function startBackground() {
+    const background = document.getElementById('ambientVid');
+    if (background && !background.autoplay) {
+      background.autoplay = true;
+      background.play().catch(() => {});
+    }
+  }
   async function start() {
     if (document.hidden) {
       document.addEventListener('visibilitychange', start, {once:true});
       return;
     }
     document.body.append(box);
-    video.src = 'recepcao.mp4';
-    try { await video.play(); }
-    catch (err) {
-      if (closed || err.name !== 'NotAllowedError') return exit();
-      blocked = video.muted = true;
-      update();
-      video.play().catch(exit);
+    document.addEventListener('keydown', escape);
+    enter();
+    video.src = 'recepcao.mp4?v=4';
+    setTimeout(startBackground, 3500);
+    try {
+      await video.play();
+    } catch (error) {
+      if (closed) return;
+      waitForTap();
+      if (error.name === 'NotAllowedError') video.play().catch(waitForTap);
     }
   }
-  setTimeout(start, 650);
+  start();
 })();
