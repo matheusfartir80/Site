@@ -539,10 +539,10 @@ input[type=checkbox] { accent-color: var(--red-bright); width: 17px; height: 17p
    Estas regras posicionam o retrato e os controles novos dentro desses componentes. */
 [hidden] { display: none !important; }
 .wrap.shell { max-width: 1040px; padding-bottom: 40px; }
-.shell .brand { margin-bottom: 15px; }
+.shell .brand { margin-bottom: 24px; }
 .shell .hero { padding: 0 0 12px; }
 .shell .hero p { max-width: 510px; }
-.booking-band { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 16px; margin: 10px 0 18px; }
+.booking-band { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 16px; margin: 16px 0 28px; }
 .booking-band .panel, .booking-band .quote { margin: 0; }
 .booking-band .quote { position: relative; top: auto; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
 .service-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -564,7 +564,7 @@ input[type=checkbox] { accent-color: var(--red-bright); width: 17px; height: 17p
 .look-texture-label { color:var(--muted); text-transform:uppercase; font:500 10px/1.4 var(--f-mono); letter-spacing:.14em; }
 .look-caption strong { font:850 clamp(25px,2.6vw,33px)/1.03 var(--f-display); letter-spacing:-.035em; }
 .look-description { color:var(--muted); font:500 11.5px/1.45 var(--f-mono); }
-.studio-controls.panel { margin:0; display:grid; gap:18px; }
+.studio-controls.panel { margin:0; display:grid; gap:26px; }
 .studio-controls fieldset { border:0; min-width:0; }
 .studio-controls legend { float:left; width:100%; margin-bottom:10px; font:800 17px/1.2 var(--f-display); letter-spacing:-.01em; }
 .studio-controls legend + * { clear:both; }
@@ -599,14 +599,14 @@ input[type=checkbox] { accent-color: var(--red-bright); width: 17px; height: 17p
 #zoom-caption { padding-top:10px; font:500 11.5px/1.5 var(--f-mono); }
 button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid #ff938d; outline-offset:2px; }
 @media (max-width:760px) {
-  .wrap.shell { max-width:610px; padding-top:16px; }
-  .shell .brand { margin-bottom:12px; padding-bottom:12px; }
+  .wrap.shell { --espaco-vertical:clamp(14px, 5svh - 25px, 16px); max-width:610px; padding-top:16px; }
+  .shell .brand { margin-bottom:17px; padding-bottom:12px; }
   .shell .hero-tag { font-size:9px; margin-bottom:4px; }
   .shell .hero h1 { margin-bottom:7px; }
   .shell .hero p { font-size:12px; }
-  .booking-band { grid-template-columns:1fr; gap:8px; margin:2px 0 10px; }
+  .booking-band { grid-template-columns:1fr; gap:var(--espaco-vertical); margin:7px 0 var(--espaco-vertical); }
   .booking-band .panel { padding:12px; }
-  .booking-band h2 { margin-bottom:7px; font-size:14px; }
+  .booking-band h2 { margin-bottom:10px; font-size:14px; }
   .service-list { gap:5px; }
   .service-list button.choice, .service-list button.choice.selected { padding:8px 6px; font-size:11.5px; min-height:44px; border-radius:9px; }
   .service-list .sub { margin-top:2px; font-size:10px; }
@@ -625,12 +625,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
   .look-texture-label { font-size:9px; }
   .look-description { font-size:10px; }
   .look-zoom { width:31px; height:31px; top:5px; right:5px; }
-  .studio-controls.panel { padding:15px; margin:10px 0 0; gap:15px; }
-  .studio-controls legend { font-size:15px; margin-bottom:7px; }
+  .studio-controls.panel { padding:15px; margin:var(--espaco-vertical) 0 0; gap:23px; }
+  .studio-controls legend { font-size:15px; margin-bottom:10px; }
   .texture-list { gap:5px; }
   .texture-list button.choice, .texture-list button.choice.selected { font-size:11.5px; min-height:66px; }
   .texture img { width:32px; height:32px; }
-  .cards { gap:6px; }
+  .cards { gap:11px 6px; }
   .cards button.choice, .cards button.choice.selected { padding:10px 9px; min-height:60px; font-size:12px; }
   .cards .sub { font-size:10px; }
   .small-choices button.choice, .small-choices button.choice.selected { font-size:12px; padding:9px 11px; }

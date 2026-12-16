@@ -34,11 +34,11 @@
 .recepcao.sem-som .mudo {display:block}
 .recepcao.sem-som .som {gap:6px;padding:0 11px}
 @media(max-width:760px) {
-  .recepcao {width:clamp(94px,26vw,120px);right:16px;bottom:calc(18px + env(safe-area-inset-bottom))}
+  .recepcao {width:clamp(90px,min(26vw,100svh - 692px),120px);right:16px;bottom:calc(18px + env(safe-area-inset-bottom))}
   .recepcao .encerrar {right:-4px;top:-6px}
   .wrap.shell {padding-bottom:125px}
   #start-hint {padding-right:105px}
 }
-@media(max-width:760px) and (max-height:840px) {
-  .look-card.panel {grid-template-columns:clamp(118px,100svh - 665px,49%) minmax(0,1fr)}
+@media(max-width:760px) and (max-height:875px) {
+  .look-card.panel {grid-template-columns:clamp(118px,100svh - 685px,49%) minmax(0,1fr)}
 }
