@@ -2,8 +2,8 @@ window.CUT_CONFIG = {
   DOMINIO_SITE: "https://fartir.com.br",
   URL_CUT: "https://fartir.com.br/cut",
 
-  MOEDA: "USD",
-  PRECO_VALOR: 19,
+  PRECO_BRL: 99,
+  PRECO_USD: 19,
   DIAS_TESTE_GRATIS: 7,
   DIAS_REEMBOLSO: 7,
   LIMITE_DISPOSITIVOS: 2,

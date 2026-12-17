@@ -61,17 +61,31 @@
     return navLang || "en";
   }
 
-  function formatarMoeda(lang) {
-    try {
-      return new Intl.NumberFormat(lang, {
-        style: "currency",
-        currency: c.MOEDA || "USD",
-        minimumFractionDigits: Number.isInteger(Number(c.PRECO_VALOR)) ? 0 : 2,
-        maximumFractionDigits: 2
-      }).format(c.PRECO_VALOR == null ? 19 : c.PRECO_VALOR);
-    } catch (e) {
-      return (c.MOEDA || "USD") + " " + (c.PRECO_VALOR == null ? 19 : c.PRECO_VALOR);
+  // País estimado no próprio aparelho. O idioma escolhido no site só traduz o texto.
+  function mercadoBrasileiro() {
+    var fuso = "";
+    try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    if (fuso && !/^(?:Etc\/)?(?:UTC|GMT)$/i.test(fuso)) {
+      var zonasBR = [
+        "America/Araguaina", "America/Bahia", "America/Belem", "America/Boa_Vista",
+        "America/Campo_Grande", "America/Cuiaba", "America/Eirunepe", "America/Fortaleza",
+        "America/Maceio", "America/Manaus", "America/Noronha", "America/Porto_Velho",
+        "America/Recife", "America/Rio_Branco", "America/Santarem", "America/Sao_Paulo",
+        "America/Porto_Acre", "Brazil/Acre", "Brazil/DeNoronha", "Brazil/East", "Brazil/West"
+      ];
+      return zonasBR.indexOf(fuso) !== -1;
     }
+    // Em navegadores que ocultam o fuso, considere só a região explícita do aparelho.
+    var idioma = navigator.language || navigator.userLanguage || "";
+    return /^[a-z]{2,3}(?:[-_][a-z]{4})?[-_]BR(?:[-_]|$)/i.test(idioma);
+  }
+
+  function precoDaLicenca(lang) {
+    var preco = mercadoBrasileiro()
+      ? "R$\u00a0" + (c.PRECO_BRL == null ? 99 : c.PRECO_BRL)
+      : "US$\u00a0" + (c.PRECO_USD == null ? 19 : c.PRECO_USD);
+    // Mantenha o símbolo junto ao valor em frases escritas da direita para a esquerda.
+    return lang === "ar" ? "\u2066" + preco + "\u2069" : preco;
   }
 
   function formatarNumero(lang, n) {
@@ -2196,7 +2210,7 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
     var vars = {
-      price: formatarMoeda(lang),
+      price: precoDaLicenca(lang),
       days: formatarNumero(lang, c.DIAS_TESTE_GRATIS || 7),
       refund_days: formatarNumero(lang, c.DIAS_REEMBOLSO || 7),
       devices: formatarNumero(lang, c.LIMITE_DISPOSITIVOS || 2),
@@ -2204,6 +2218,11 @@
       email: c.EMAIL_SUPORTE || "",
       phone: c.WHATSAPP_INTERNACIONAL || ""
     };
+
+    var precos = document.querySelectorAll("[data-price]");
+    for (var p = 0; p < precos.length; p++) {
+      precos[p].textContent = vars.price;
+    }
 
     var pageId = document.body.getAttribute("data-page") || "home";
     var titleKey = "meta_title_" + pageId;
